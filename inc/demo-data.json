@@ -1,0 +1,1151 @@
+{
+    "version": "1.0",
+    "exported_at": "2026-12-10T19:31:01+00:00",
+    "options": {
+        "blogname": "ToolZebra",
+        "blogdescription": "Free Online Tools That Just Work",
+        "show_on_front": "page",
+        "front_page_slug": "home",
+        "posts_page_slug": "",
+        "permalink_structure": "/%postname%/",
+        "posts_per_page": 10
+    },
+    "taxonomies": {
+        "tool_category": [
+            {
+                "slug": "converters",
+                "name": "Converters",
+                "description": "",
+                "parent_slug": ""
+            },
+            {
+                "slug": "image",
+                "name": "Image",
+                "description": "",
+                "parent_slug": ""
+            },
+            {
+                "slug": "pdf",
+                "name": "PDF",
+                "description": "",
+                "parent_slug": ""
+            },
+            {
+                "slug": "business",
+                "name": "Business",
+                "description": "",
+                "parent_slug": ""
+            },
+            {
+                "slug": "text",
+                "name": "Text",
+                "description": "",
+                "parent_slug": ""
+            },
+            {
+                "slug": "developers",
+                "name": "Developers",
+                "description": "",
+                "parent_slug": ""
+            },
+            {
+                "slug": "youtube",
+                "name": "Youtube",
+                "description": "",
+                "parent_slug": ""
+            }
+        ],
+        "tool_tag": []
+    },
+    "pages": [
+        {
+            "slug": "about-us",
+            "title": "About Us",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/about.php"
+        },
+        {
+            "slug": "all-tools",
+            "title": "All Tools",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/all-tools.php"
+        },
+        {
+            "slug": "blog",
+            "title": "Blog",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/blog.php"
+        },
+        {
+            "slug": "contact-us",
+            "title": "Contact Us",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/contact.php"
+        },
+        {
+            "slug": "disclaimer",
+            "title": "Disclaimer",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/disclaimer.php"
+        },
+        {
+            "slug": "home",
+            "title": "Home",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/home.php"
+        },
+        {
+            "slug": "privacy-policy",
+            "title": "Privacy Policy",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/privacy-policy.php"
+        },
+        {
+            "slug": "terms-conditions",
+            "title": "Terms & Conditions",
+            "content": "",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "parent_slug": "",
+            "template": "page-templates/terms.php"
+        }
+    ],
+    "tools": [
+        {
+            "slug": "age-calculator",
+            "title": "Age Calculator",
+            "content": "[tool_age_calculator]",
+            "excerpt": "Calculate your exact chronological age in years, months, and days, along with total weeks, total days, hours, and a live countdown to your next birthday. Essential for Bangladesh BCS, bank, and government job applications. Runs 100% in your browser—your personal data never leaves your device.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "converters"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-calendar2-check",
+                "_toolnest_tool_keywords": "age calculator, date of birth calculator, job age calculator bd, বয়স ক্যালকুলেটর",
+                "_toolnest_tool_path": "tools/age-calculator/index.html",
+                "_toolnest_source_id": "age-calculator",
+                "_toolnest_view_count": "3"
+            }
+        },
+        {
+            "slug": "background-remover",
+            "title": "AI Background Remover",
+            "content": "[tool_background_remover]",
+            "excerpt": "Remove portrait photo backgrounds with browser-based AI and download transparent PNG images.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-person-bounding-box",
+                "_toolnest_tool_keywords": "background remover, remove image background, photo background remover, transparent png, ai background removal",
+                "_toolnest_tool_path": "tools/background-remover/index.html",
+                "_toolnest_source_id": "background-remover",
+                "_toolnest_view_count": "1"
+            }
+        },
+        {
+            "slug": "document-scanner",
+            "title": "AI Document Scanner & Auto-Enhancer",
+            "content": "[tool_document_scanner]",
+            "excerpt": "Flatten angled document photos with 4-corner perspective crop, remove shadows with Magic Color or B&W, and export clean PDFs or PNGs.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-bounding-box",
+                "_toolnest_tool_keywords": "document scanner, camscanner online, remove shadow from document photo, perspective crop deskew, magic color scan",
+                "_toolnest_tool_path": "tools/document-scanner/index.html",
+                "_toolnest_source_id": "document-scanner"
+            }
+        },
+        {
+            "slug": "image-alt-text-generator",
+            "title": "AI Image Alt-Text & Caption Generator",
+            "content": "[tool_image_alt_text_generator]",
+            "excerpt": "Generate WCAG screen-reader alt-text, SEO image descriptions, HTML img tags, and social captions with browser-based Vision AI.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-eye",
+                "_toolnest_tool_keywords": "ai image alt text generator, image caption generator, seo alt text, wcag alt attribute, describe image ai",
+                "_toolnest_tool_path": "tools/image-alt-text-generator/index.html",
+                "_toolnest_source_id": "image-alt-text-generator",
+                "_toolnest_view_count": "1"
+            }
+        },
+        {
+            "slug": "image-upscaler",
+            "title": "AI Image Upscaler (2x)",
+            "content": "[tool_image_upscaler]",
+            "excerpt": "Upscale small images 2x with browser-based AI and download the enlarged result as a PNG.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-zoom-in",
+                "_toolnest_tool_keywords": "ai image upscaler, photo upscaler, image super resolution, enlarge image 2x, low resolution photo enhancer",
+                "_toolnest_tool_path": "tools/image-upscaler/index.html",
+                "_toolnest_source_id": "image-upscaler"
+            }
+        },
+        {
+            "slug": "amount-to-words",
+            "title": "Amount to Words Converter",
+            "content": "[tool_amount_to_words]",
+            "excerpt": "Convert numbers and currency amounts into English and Bangla words with BDT Taka, Paisa, Lakh, and Crore.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "converters"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-cash-coin",
+                "_toolnest_tool_keywords": "amount in words, number to words bangla, taka to words, lakh crore converter, কথায় লিখুন",
+                "_toolnest_tool_path": "tools/amount-to-words/index.html",
+                "_toolnest_source_id": "amount-to-words"
+            }
+        },
+        {
+            "slug": "bangla-typing-test",
+            "title": "Bangla Typing Test (WPM & Accuracy)",
+            "content": "[tool_bangla_typing_test]",
+            "excerpt": "Timed 1, 2, or 5 minute Bangla Unicode typing test with 12 original passages, conjunct levels, and live WPM & accuracy.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "text"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-keyboard",
+                "_toolnest_tool_keywords": "bangla typing test, বাংলা টাইপিং টেস্ট, avro unicode typing speed wpm, bcc computer operator typing",
+                "_toolnest_tool_path": "tools/bangla-typing-test/index.html",
+                "_toolnest_source_id": "bangla-typing-test"
+            }
+        },
+        {
+            "slug": "bijoy-to-unicode",
+            "title": "Bijoy to Unicode Converter",
+            "content": "[tool_bijoy_to_unicode]",
+            "excerpt": "Convert Bangla text between Bijoy ANSI (SutonnyMJ) and Unicode instantly in both directions.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "converters"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-translate",
+                "_toolnest_tool_keywords": "bijoy to unicode, unicode to bijoy, bangla converter, sutonnymj, অভ্র, বিজয় টু ইউনিকোড",
+                "_toolnest_tool_path": "tools/bijoy-to-unicode/index.html",
+                "_toolnest_source_id": "bijoy-to-unicode"
+            }
+        },
+        {
+            "slug": "bold-text-generator",
+            "title": "Bold Text Generator",
+            "content": "[tool_bold_text_generator]",
+            "excerpt": "Convert text into fancy Unicode bold styles for Facebook, Instagram, Twitter/X, Discord, and messaging apps.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "text"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-type-bold",
+                "_toolnest_tool_keywords": "bold text generator, bold text, unicode bold, fancy font, bold letters, instagram bold text, facebook bold font",
+                "_toolnest_tool_path": "tools/bold-text-generator/index.html",
+                "_toolnest_source_id": "bold-text-generator"
+            }
+        },
+        {
+            "slug": "bulk-image-resizer",
+            "title": "Bulk Image Resizer (Batch & ZIP)",
+            "content": "[tool_bulk_image_resizer]",
+            "excerpt": "Batch resize multiple images at once by dimensions, file size, percentage, or longest side with 9-point crop anchor, renaming, and ZIP export.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-images",
+                "_toolnest_tool_keywords": "bulk image resizer, redketchup bulk resize, batch photo resizer, zip image resize",
+                "_toolnest_tool_path": "tools/bulk-image-resizer/index.html",
+                "_toolnest_source_id": "bulk-image-resizer"
+            }
+        },
+        {
+            "slug": "color-picker",
+            "title": "Color Picker & Image Eyedropper",
+            "content": "[tool_color_picker]",
+            "excerpt": "Pick exact pixel colors from any image, extract dominant palettes, convert HEX, RGB, HSL, HSV, CMYK, and check WCAG contrast.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-eyedropper",
+                "_toolnest_tool_keywords": "color picker, image color picker, eyedropper tool, hex to rgb cmyk hsl, color palette generator",
+                "_toolnest_tool_path": "tools/color-picker/index.html",
+                "_toolnest_source_id": "color-picker"
+            }
+        },
+        {
+            "slug": "create-pdf",
+            "title": "Create PDF & Organize Pages",
+            "content": "[tool_create_pdf]",
+            "excerpt": "Create a PDF from multiple images and PDF files with an Adobe Acrobat-style visual page organizer to reorder, rotate, insert, and extract pages.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-files",
+                "_toolnest_tool_keywords": "create pdf, organize pdf pages, combine images and pdf, adobe acrobat organize pages, reorder rotate pdf pages",
+                "_toolnest_tool_path": "tools/create-pdf/index.html",
+                "_toolnest_source_id": "create-pdf"
+            }
+        },
+        {
+            "slug": "currency-converter",
+            "title": "Currency Converter (BDT, USD, SAR, AED, GBP)",
+            "content": "[tool_currency_converter]",
+            "excerpt": "Convert 25+ global currencies to BDT Taka with custom bank rates, +2.5% remittance incentive bonus, and multi-currency table.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "converters"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-currency-exchange",
+                "_toolnest_tool_keywords": "currency converter, usd to bdt, sar to bdt, aed to bdt, remittance bonus calculator 2.5%, টাকার রেট",
+                "_toolnest_tool_path": "tools/currency-converter/index.html",
+                "_toolnest_source_id": "currency-converter"
+            }
+        },
+        {
+            "slug": "cv-maker",
+            "title": "CV Maker & Resume Builder",
+            "content": "[tool_cv_maker]",
+            "excerpt": "Create a professional CV with live preview, experience, education, skills, and print or PDF export.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "business"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-person",
+                "_toolnest_tool_keywords": "cv maker, resume builder, curriculum vitae, resume template, cv pdf, job application",
+                "_toolnest_tool_path": "tools/cv-maker/index.html",
+                "_toolnest_source_id": "cv-maker"
+            }
+        },
+        {
+            "slug": "discount-vat-profit-calculator",
+            "title": "Discount, VAT & Profit Calculator",
+            "content": "[tool_discount_vat_profit_calculator]",
+            "excerpt": "Calculate sale discounts, add or remove VAT, and compute profit margin, markup, and F-commerce net profit per order in BDT (৳).",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "business"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-calculator",
+                "_toolnest_tool_keywords": "discount calculator, vat calculator bd nbr, profit margin markup calculator, f-commerce net profit",
+                "_toolnest_tool_path": "tools/discount-vat-profit-calculator/index.html",
+                "_toolnest_source_id": "discount-vat-profit-calculator"
+            }
+        },
+        {
+            "slug": "image-compressor",
+            "title": "Image Compressor",
+            "content": "[tool_image_compressor]",
+            "excerpt": "Compress JPG, PNG, and WebP images in batches with a quality slider and live before/after size comparison.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-zip",
+                "_toolnest_tool_keywords": "image compressor, reduce photo size kb, compress jpeg png webp, ছবি ছোট করার টুল",
+                "_toolnest_tool_path": "tools/image-compressor/index.html",
+                "_toolnest_source_id": "image-compressor",
+                "_toolnest_view_count": "1"
+            }
+        },
+        {
+            "slug": "image-format-converter",
+            "title": "Image Format Converter (HEIC, WebP, PNG, JPG)",
+            "content": "[tool_image_format_converter]",
+            "excerpt": "Batch convert between JPG, PNG, WebP, and iPhone HEIC/HEIF photos with quality slider, transparency fill, and ZIP export.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-arrow-repeat",
+                "_toolnest_tool_keywords": "image format converter, heic to jpg, webp to png, png to jpg white background, batch image converter",
+                "_toolnest_tool_path": "tools/image-format-converter/index.html",
+                "_toolnest_source_id": "image-format-converter",
+                "_toolnest_view_count": "3"
+            }
+        },
+        {
+            "slug": "image-resizer",
+            "title": "Image Resizer & Social Presets",
+            "content": "[tool_image_resizer]",
+            "excerpt": "Resize images to custom dimensions or one-click Facebook, Instagram, YouTube, and LinkedIn presets.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-aspect-ratio",
+                "_toolnest_tool_keywords": "image resizer, facebook cover size, social media image size, photo resize pixel",
+                "_toolnest_tool_path": "tools/image-resizer/index.html",
+                "_toolnest_source_id": "image-resizer"
+            }
+        },
+        {
+            "slug": "image-to-pdf",
+            "title": "Image to PDF Converter",
+            "content": "[tool_image_to_pdf]",
+            "excerpt": "Combine multiple JPG, PNG, and WebP images into a single PDF document with drag reordering, rotation, and A4/Letter sizing.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-richtext",
+                "_toolnest_tool_keywords": "image to pdf, jpg to pdf, png to pdf, combine photos into pdf, scanned document pdf",
+                "_toolnest_tool_path": "tools/image-to-pdf/index.html",
+                "_toolnest_source_id": "image-to-pdf"
+            }
+        },
+        {
+            "slug": "invoice-generator",
+            "title": "Invoice & Courier Slip Generator",
+            "content": "[tool_invoice_generator]",
+            "excerpt": "Create professional invoices and Bangladesh e-commerce COD courier slips with automatic totals and print/PDF export.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "business"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-receipt",
+                "_toolnest_tool_keywords": "invoice generator, courier slip bd, steadfast pathao redx label, cash on delivery receipt",
+                "_toolnest_tool_path": "tools/invoice-generator/index.html",
+                "_toolnest_source_id": "invoice-generator"
+            }
+        },
+        {
+            "slug": "json-formatter",
+            "title": "JSON Formatter & Minifier",
+            "content": "[tool_json_formatter]",
+            "excerpt": "Format and minify JSON data with options for beautified output or minified compact output.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "developers"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-braces",
+                "_toolnest_tool_keywords": "json formatter, json minifier, json beautify, json validator, parse json, format json online",
+                "_toolnest_tool_path": "tools/json-formatter/index.html",
+                "_toolnest_source_id": "json-formatter"
+            }
+        },
+        {
+            "slug": "land-area-converter",
+            "title": "Land Area Converter (Katha, Decimal, Bigha)",
+            "content": "[tool_land_area_converter]",
+            "excerpt": "Convert land area between Katha, Decimal (Shatak), Bigha, Acre, Hectare, Sq Feet, Sq Meter, and Sq Yard with regional standards.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "converters"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-rulers",
+                "_toolnest_tool_keywords": "land area converter, katha to decimal, shatak to sq ft, bigha acre converter, জমি পরিমাপ ক্যালকুলেটর",
+                "_toolnest_tool_path": "tools/land-area-converter/index.html",
+                "_toolnest_source_id": "land-area-converter"
+            }
+        },
+        {
+            "slug": "loan-emi-fdr-dps-calculator",
+            "title": "Loan EMI, FDR & DPS Calculator",
+            "content": "[tool_loan_emi_fdr_dps_calculator]",
+            "excerpt": "Calculate monthly Loan EMI with amortization schedule, Fixed Deposit (FDR) maturity value, and DPS savings returns.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "business"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-bank",
+                "_toolnest_tool_keywords": "loan emi calculator, fdr calculator, dps calculator, bank loan interest, fixed deposit bd, ডিপিএস ক্যালকুলেটর",
+                "_toolnest_tool_path": "tools/loan-emi-fdr-dps-calculator/index.html",
+                "_toolnest_source_id": "loan-emi-fdr-dps-calculator"
+            }
+        },
+        {
+            "slug": "lorem-ipsum-generator",
+            "title": "Lorem Ipsum Generator",
+            "content": "[tool_lorem_ipsum_generator]",
+            "excerpt": "Generate placeholder text with customizable paragraphs, sentences, and words. Perfect for design mockups and content placeholders.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "text"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-textarea",
+                "_toolnest_tool_keywords": "lorem ipsum generator, placeholder text, dummy text, ipsum lorem, filler text, mockup text",
+                "_toolnest_tool_path": "tools/lorem-ipsum-generator/index.html",
+                "_toolnest_source_id": "lorem-ipsum-generator"
+            }
+        },
+        {
+            "slug": "meta-tag-generator",
+            "title": "Meta Tag Generator",
+            "content": "[tool_meta_tag_generator]",
+            "excerpt": "Generate SEO, Open Graph, and Twitter card meta tags with title, description, canonical, and robots options.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "developers"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-code",
+                "_toolnest_tool_keywords": "meta tag generator, og tags, open graph, twitter card, seo meta, canonical meta, robots meta",
+                "_toolnest_tool_path": "tools/meta-tag-generator/index.html",
+                "_toolnest_source_id": "meta-tag-generator"
+            }
+        },
+        {
+            "slug": "excel-to-pdf",
+            "title": "MS Excel to PDF Converter (.XLSX & .CSV)",
+            "content": "[tool_excel_to_pdf]",
+            "excerpt": "Convert Microsoft Excel (.xlsx) workbooks and CSV spreadsheets into clean Landscape or Portrait vector PDF tables.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-spreadsheet",
+                "_toolnest_tool_keywords": "excel to pdf, xlsx to pdf, csv to pdf, convert spreadsheet to pdf table, এক্সেল থেকে পিডিএফ",
+                "_toolnest_tool_path": "tools/excel-to-pdf/index.html",
+                "_toolnest_source_id": "excel-to-pdf"
+            }
+        },
+        {
+            "slug": "word-to-pdf",
+            "title": "MS Word to PDF Converter (.DOCX & .DOC)",
+            "content": "[tool_word_to_pdf]",
+            "excerpt": "Convert Microsoft Word (.docx, .doc), RTF, and TXT documents into formatted, printable A4 or Letter PDF files.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-pdf",
+                "_toolnest_tool_keywords": "word to pdf, docx to pdf, doc to pdf, convert ms word to pdf online, ডক থেকে পিডিএফ",
+                "_toolnest_tool_path": "tools/word-to-pdf/index.html",
+                "_toolnest_source_id": "word-to-pdf"
+            }
+        },
+        {
+            "slug": "passport-photo-maker",
+            "title": "Passport & Visa Photo Maker",
+            "content": "[tool_passport_photo_maker]",
+            "excerpt": "Create official passport and visa photos with size presets, interactive crop, background color fill, and printable A4/4R sheets.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-person-bounding-box",
+                "_toolnest_tool_keywords": "passport photo maker, visa photo size bd, 2x2 photo, 35x45mm photo, पासपोर्ट ছবি",
+                "_toolnest_tool_path": "tools/passport-photo-maker/index.html",
+                "_toolnest_source_id": "passport-photo-maker"
+            }
+        },
+        {
+            "slug": "password-generator",
+            "title": "Password Generator",
+            "content": "[tool_password_generator]",
+            "excerpt": "Generate strong random passwords with a length slider, character-set options, strength meter, and one-click copy.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "developers"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-key",
+                "_toolnest_tool_keywords": "password generator, strong password, random password, password maker, secure pass, password tool",
+                "_toolnest_tool_path": "tools/password-generator/index.html",
+                "_toolnest_source_id": "password-generator"
+            }
+        },
+        {
+            "slug": "pdf-merge-split",
+            "title": "PDF Merge & Split",
+            "content": "[tool_pdf_merge_split]",
+            "excerpt": "Combine multiple PDF files, reorder pages, or split specific page ranges 100% privately in your browser.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-pdf",
+                "_toolnest_tool_keywords": "pdf merge, pdf split, combine pdf files, extract pdf pages",
+                "_toolnest_tool_path": "tools/pdf-merge-split/index.html",
+                "_toolnest_source_id": "pdf-merge-split"
+            }
+        },
+        {
+            "slug": "pdf-to-jpg",
+            "title": "PDF to JPG & PNG Converter",
+            "content": "[tool_pdf_to_jpg]",
+            "excerpt": "Convert PDF pages into high-resolution 1x/2x/3x JPG or PNG images with page range selection and one-click ZIP download.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-image",
+                "_toolnest_tool_keywords": "pdf to jpg, pdf to png, extract pdf pages as images, high resolution pdf converter",
+                "_toolnest_tool_path": "tools/pdf-to-jpg/index.html",
+                "_toolnest_source_id": "pdf-to-jpg"
+            }
+        },
+        {
+            "slug": "pdf-to-excel",
+            "title": "PDF to MS Excel Converter (.XLSX & .CSV)",
+            "content": "[tool_pdf_to_excel]",
+            "excerpt": "Extract tables, bank statements, and price lists from PDF files into Microsoft Excel (.xlsx) and CSV spreadsheets.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-excel",
+                "_toolnest_tool_keywords": "pdf to excel, pdf to xlsx, pdf to csv, extract table from pdf to excel, bank statement pdf to excel",
+                "_toolnest_tool_path": "tools/pdf-to-excel/index.html",
+                "_toolnest_source_id": "pdf-to-excel"
+            }
+        },
+        {
+            "slug": "pdf-to-word",
+            "title": "PDF to MS Word Converter (.DOCX)",
+            "content": "[tool_pdf_to_word]",
+            "excerpt": "Convert PDF documents into editable Microsoft Word (.docx, .doc) and plain text files 100% locally in your browser.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-word",
+                "_toolnest_tool_keywords": "pdf to word, pdf to docx, convert pdf to editable word document, client side pdf to word",
+                "_toolnest_tool_path": "tools/pdf-to-word/index.html",
+                "_toolnest_source_id": "pdf-to-word"
+            }
+        },
+        {
+            "slug": "protect-pdf",
+            "title": "Protect PDF (Encrypt & Password)",
+            "content": "[tool_protect_pdf]",
+            "excerpt": "Password-protect PDF files with 128-bit encryption, document open password, owner permissions password, and printing/copying restrictions.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "pdf"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-earmark-lock2",
+                "_toolnest_tool_keywords": "protect pdf, encrypt pdf, password protect pdf, lock pdf, restrict pdf printing copying",
+                "_toolnest_tool_path": "tools/protect-pdf/index.html",
+                "_toolnest_source_id": "protect-pdf"
+            }
+        },
+        {
+            "slug": "qr-code-generator",
+            "title": "QR Code Generator",
+            "content": "[tool_qr_code_generator]",
+            "excerpt": "Generate permanent, no-expiry QR codes for URLs, text, and WiFi with custom colors, center logo, and PNG/SVG download.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "business"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-qr-code-scan",
+                "_toolnest_tool_keywords": "qr code generator, wifi qr code, custom logo qr code, svg png qr download",
+                "_toolnest_tool_path": "tools/qr-code-generator/index.html",
+                "_toolnest_source_id": "qr-code-generator"
+            }
+        },
+        {
+            "slug": "robots-txt-generator",
+            "title": "Robots.txt Generator",
+            "content": "[tool_robots_txt_generator]",
+            "excerpt": "Generate customized robots.txt files to control search engine crawlers access to your website.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "developers"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-file-text",
+                "_toolnest_tool_keywords": "robots.txt generator, search engine crawlers, disallow allow, user agent, seo robots",
+                "_toolnest_tool_path": "tools/robots-txt-generator/index.html",
+                "_toolnest_source_id": "robots-txt-generator"
+            }
+        },
+        {
+            "slug": "signature-maker",
+            "title": "Signature Maker",
+            "content": "[tool_signature_maker]",
+            "excerpt": "Draw a handwritten signature with mouse, touch, or stylus and download it as a transparent PNG.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "image"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "fa-solid fa-pen-nib",
+                "_toolnest_tool_keywords": "signature maker, digital signature, handwritten signature, draw signature, signature png, e signature",
+                "_toolnest_tool_path": "tools/signature-maker/index.html",
+                "_toolnest_source_id": "signature-maker"
+            }
+        },
+        {
+            "slug": "text-tools",
+            "title": "Text Tools & Word Counter",
+            "content": "[tool_text_tools]",
+            "excerpt": "Count words and characters, convert text case, remove duplicate lines, sort lines, and clean whitespace.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "text"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-card-text",
+                "_toolnest_tool_keywords": "word counter, case converter, remove duplicate lines, sort lines, character count",
+                "_toolnest_tool_path": "tools/text-tools/index.html",
+                "_toolnest_source_id": "text-tools",
+                "_toolnest_view_count": "1"
+            }
+        },
+        {
+            "slug": "utm-link-builder",
+            "title": "UTM Link Builder (GA4 & Ads)",
+            "content": "[tool_utm_link_builder]",
+            "excerpt": "Build trackable campaign URLs with utm_source, utm_medium, and utm_campaign for Google Analytics 4, Facebook Ads, and SMS blasts.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "business"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-link-45deg",
+                "_toolnest_tool_keywords": "utm link builder, campaign url builder ga4, utm_source utm_medium utm_campaign, facebook ad tracking link",
+                "_toolnest_tool_path": "tools/utm-link-builder/index.html",
+                "_toolnest_source_id": "utm-link-builder"
+            }
+        },
+        {
+            "slug": "whatsapp-link-generator",
+            "title": "WhatsApp Link Generator",
+            "content": "[tool_whatsapp_link_generator]",
+            "excerpt": "Create WhatsApp click-to-chat links with an international phone number and optional prefilled message.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "business"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "bi-whatsapp",
+                "_toolnest_tool_keywords": "whatsapp link generator, wa.me link, click to chat, whatsapp message link, whatsapp button, whatsapp url",
+                "_toolnest_tool_path": "tools/whatsapp-link-generator/index.html",
+                "_toolnest_source_id": "whatsapp-link-generator"
+            }
+        },
+        {
+            "slug": "youtube-downloader",
+            "title": "Youtube Downloader",
+            "content": "[tool_video_to_audio]",
+            "excerpt": "",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "youtube"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "fa-brands fa-youtube",
+                "_toolnest_view_count": "5"
+            }
+        },
+        {
+            "slug": "youtube-playlist-downloader",
+            "title": "YouTube Playlist Downloader (.ZIP Audio &amp; Video)",
+            "content": "[tool_youtube_playlist_downloader]",
+            "excerpt": "Paste any YouTube playlist link to download all playlist songs &amp; videos packaged as a single .ZIP file in multiple Audio (MP3 320/256/192/128kbps, WAV, FLAC, M4A, OPUS) and Video (4K, 1440p, 1080p, 720p MP4/WEBM) formats.",
+            "status": "publish",
+            "menu_order": 0,
+            "categories": [
+                "youtube"
+            ],
+            "tags": [],
+            "meta": {
+                "_toolnest_tool_icon": "fa-solid fa-file-zipper",
+                "_toolnest_view_count": "3"
+            }
+        }
+    ],
+    "posts": [],
+    "menus": [
+        {
+            "name": "ToolZebra Main Menu",
+            "locations": [
+                "primary"
+            ],
+            "items": [
+                {
+                    "source_id": 125,
+                    "parent_source_id": 0,
+                    "order": 1,
+                    "title": "Home",
+                    "type": "post_type",
+                    "object": "page",
+                    "object_slug": "home",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 120,
+                    "parent_source_id": 0,
+                    "order": 2,
+                    "title": "All Tools",
+                    "type": "post_type",
+                    "object": "page",
+                    "object_slug": "all-tools",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 128,
+                    "parent_source_id": 0,
+                    "order": 3,
+                    "title": "Explore",
+                    "type": "custom",
+                    "object": "custom",
+                    "object_slug": "",
+                    "url": "#",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": true
+                },
+                {
+                    "source_id": 176,
+                    "parent_source_id": 128,
+                    "order": 4,
+                    "title": "Image",
+                    "type": "taxonomy",
+                    "object": "tool_category",
+                    "object_slug": "image",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 181,
+                    "parent_source_id": 128,
+                    "order": 5,
+                    "title": "Developers",
+                    "type": "taxonomy",
+                    "object": "tool_category",
+                    "object_slug": "developers",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 180,
+                    "parent_source_id": 128,
+                    "order": 6,
+                    "title": "Text",
+                    "type": "taxonomy",
+                    "object": "tool_category",
+                    "object_slug": "text",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 177,
+                    "parent_source_id": 128,
+                    "order": 7,
+                    "title": "PDF",
+                    "type": "taxonomy",
+                    "object": "tool_category",
+                    "object_slug": "pdf",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 178,
+                    "parent_source_id": 128,
+                    "order": 8,
+                    "title": "Business",
+                    "type": "taxonomy",
+                    "object": "tool_category",
+                    "object_slug": "business",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 179,
+                    "parent_source_id": 128,
+                    "order": 9,
+                    "title": "Converters",
+                    "type": "taxonomy",
+                    "object": "tool_category",
+                    "object_slug": "converters",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 126,
+                    "parent_source_id": 0,
+                    "order": 10,
+                    "title": "Blog",
+                    "type": "post_type",
+                    "object": "page",
+                    "object_slug": "blog",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 127,
+                    "parent_source_id": 0,
+                    "order": 11,
+                    "title": "Contact Us",
+                    "type": "post_type",
+                    "object": "page",
+                    "object_slug": "contact-us",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                },
+                {
+                    "source_id": 183,
+                    "parent_source_id": 0,
+                    "order": 12,
+                    "title": "About Us",
+                    "type": "post_type",
+                    "object": "page",
+                    "object_slug": "about-us",
+                    "url": "",
+                    "target": "",
+                    "classes": [],
+                    "mega_menu": false
+                }
+            ]
+        }
+    ],
+    "sidebars": {
+        "header-leaderboard-ad": [
+            {
+                "id_base": "toolnest_leaderboard_ad",
+                "settings": {
+                    "content": "Responsive Leaderboard Ad Slot (728 &times; 90 / 320 &times; 50)"
+                }
+            }
+        ],
+        "tool-page-sidebar": [
+            {
+                "id_base": "toolnest_sidebar_ad",
+                "settings": {
+                    "content": ""
+                }
+            },
+            {
+                "id_base": "toolnest_quick_tool_navigation",
+                "settings": []
+            }
+        ],
+        "tool-incontent-ad": [
+            {
+                "id_base": "toolnest_incontent_ad",
+                "settings": {
+                    "content": ""
+                }
+            }
+        ],
+        "above-footer-ad": [
+            {
+                "id_base": "toolnest_footer_ad",
+                "settings": {
+                    "content": ""
+                }
+            }
+        ],
+        "footer-widget": [
+            {
+                "id_base": "toolnest_footer_about",
+                "settings": []
+            },
+            {
+                "id_base": "toolnest_popular_tools",
+                "settings": []
+            },
+            {
+                "id_base": "toolnest_footer_tool_links",
+                "settings": {
+                    "title": "Image, PDF & Text Utilities",
+                    "selected_tool_slugs": [
+                        "background-remover",
+                        "image-upscaler",
+                        "bulk-image-resizer",
+                        "color-picker",
+                        "image-compressor",
+                        "image-format-converter",
+                        "image-resizer",
+                        "image-to-pdf",
+                        "excel-to-pdf",
+                        "word-to-pdf",
+                        "pdf-merge-split",
+                        "pdf-to-jpg",
+                        "pdf-to-excel",
+                        "pdf-to-word",
+                        "qr-code-generator",
+                        "text-tools"
+                    ]
+                }
+            },
+            {
+                "id_base": "toolnest_important_pages",
+                "settings": {
+                    "selected_page_slugs": [
+                        "about-us",
+                        "all-tools",
+                        "contact-us"
+                    ]
+                }
+            }
+        ]
+    }
+}

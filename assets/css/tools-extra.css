@@ -1,0 +1,1140 @@
+/* ToolZebra — Tool-Specific UI Styles (Background Remover, Image Upscaler, Create PDF, Document Scanner, Protect PDF, Meta Tag Generator, Robots.txt Generator, Developer Tools) */
+
+/* === Background Remover & Image Upscaler Transparency Preview === */
+.tn-bg-remover__preview,
+.tn-upscaler__preview {
+  min-height: 240px;
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #e9ecef 25%, transparent 25%),
+    linear-gradient(-45deg, #e9ecef 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e9ecef 75%),
+    linear-gradient(-45deg, transparent 75%, #e9ecef 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.tn-bg-remover__preview img,
+.tn-bg-remover__preview canvas,
+.tn-upscaler__preview img,
+.tn-upscaler__preview canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 560px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* === Create PDF Studio Workspace === */
+.tn-cpdf-toolbar {
+  position: sticky;
+  top: 68px;
+  z-index: 20;
+  background: var(--tn-surface, #ffffff);
+  border: 1px solid var(--tn-border, #e2e8f0);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.tn-cpdf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 1rem;
+}
+.tn-cpdf-grid[data-grid-size="compact"] {
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 0.75rem;
+}
+.tn-cpdf-grid[data-grid-size="large"] {
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1.15rem;
+}
+.tn-cpdf-card {
+  position: relative;
+  background: var(--tn-surface, #ffffff);
+  border: 2px solid var(--tn-border, #e2e8f0);
+  border-radius: 0.75rem;
+  padding: 0.6rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+.tn-cpdf-card:active {
+  cursor: grabbing;
+}
+.tn-cpdf-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+  transform: translateY(-2px);
+}
+.tn-cpdf-card.is-selected {
+  border-color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.04);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.tn-cpdf-card.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.97);
+}
+.tn-cpdf-card.is-drop-target {
+  border-color: #2563eb;
+  border-style: dashed;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+}
+.tn-cpdf-thumb-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.38;
+  background: #f1f5f9;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.tn-cpdf-thumb-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  transition: transform 0.2s ease;
+}
+.tn-cpdf-card-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+.tn-cpdf-icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  font-size: 0.82rem;
+}
+.tn-cpdf-modal-stage {
+  min-height: 360px;
+  max-height: 70vh;
+  background: #0f172a;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 1.25rem;
+}
+.tn-cpdf-modal-stage img {
+  max-width: 100%;
+  max-height: 64vh;
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+
+/* === Document Scanner === */
+.tn-dscan-stage {
+  position: relative;
+  background: #0f172a;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+.tn-dscan-canvas-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+.tn-dscan-canvas {
+  max-width: 100%;
+  max-height: 430px;
+  width: auto;
+  height: auto;
+  border-radius: 0.375rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  cursor: crosshair;
+}
+.tn-dscan-result-canvas {
+  max-width: 100%;
+  max-height: 430px;
+  width: auto;
+  height: auto;
+  background: #ffffff;
+  border-radius: 0.375rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.tn-dscan-mode-btn.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* === Protect PDF === */
+.tn-ppdf-preview-box {
+  width: 110px;
+  height: 150px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.tn-ppdf-preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.tn-ppdf-strength-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.tn-ppdf-strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+/* === Meta Tag Generator === */
+.mtg-output { font-family: Consolas, "Courier New", monospace; font-size: 13px; white-space: pre-wrap; }
+.mtg-counter { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 20px; background: #e9ecef; color: #495057; }
+.mtg-counter.ok { background: #d1e7dd; color: #0f5132; }
+.mtg-counter.warn { background: #fff3cd; color: #664d03; }
+.mtg-preview { border: 1px solid #dee2e6; border-radius: 12px; overflow: hidden; background: #fff; }
+.mtg-srp-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #f1f1f1; }
+.mtg-srp-fav { width: 26px; height: 26px; border-radius: 50%; object-fit: contain; flex: 0 0 auto; background: #f5f5f5; }
+.mtg-srp-txt { min-width: 0; }
+.mtg-srp-url { font-size: 12px; color: #5f6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mtg-srp-title { font-size: 16px; color: #1a0dab; line-height: 1.35; }
+.mtg-srp-desc { font-size: 13px; color: #4d5156; line-height: 1.45; }
+.mtg-social { display: flex; flex-direction: column; }
+.mtg-social-img { width: 100%; aspect-ratio: 1.91/1; object-fit: cover; background: #e9ecef; display: block; }
+.mtg-social-body { padding: 12px 14px; }
+.mtg-social-domain { font-size: 11px; color: #65676b; text-transform: uppercase; margin-bottom: 4px; }
+.mtg-social-title { font-size: 18px; font-weight: 500; color: #1c1e21; line-height: 1.3; }
+.mtg-social-desc { font-size: 14px; color: #65676b; margin-top: 4px; }
+.mtg-tw { border: 1px solid #e1e8ed; border-radius: 14px; overflow: hidden; max-width: 440px; }
+.mtg-tw-head { display: flex; align-items: center; gap: 10px; padding: 12px; }
+.mtg-tw-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #e9ecef; }
+.mtg-tw-name { font-weight: 700; font-size: 14px; }
+.mtg-tw-handle { font-size: 13px; color: #536471; }
+.mtg-tw-text { padding: 0 12px 10px; font-size: 15px; color: #0f1419; }
+.mtg-tw-media { width: 100%; aspect-ratio: 1.91/1; object-fit: cover; background: #e9ecef; display: block; }
+.mtg-section-head { display: flex; justify-content: space-between; align-items: center; }
+.mtg-chip { cursor: pointer; }
+
+/* === Robots.txt Generator === */
+.rtl { direction: rtl; text-align: right; padding: 12px; background: #e9ecef; border-radius: 8px; margin: 8px 0; }
+.tag-row { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; }
+.tag-row:hover { background: #fff; }
+.tag-active { background: #d1e7dd !important; }
+.tag-btn { padding: 4px 8px; border: 1px solid #dee2e6; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+.tag-btn-active { border-color: #28a745; background: #d1e7dd; color: #155724; }
+.generator-card { max-height: 400px; overflow: auto; }
+.generated-text { font-family: Consolas, "Courier New", monospace; font-size: 13px; min-height: 120px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 12px; resize: none; width: 100%; }
+.preset-btn { font-size: 12px; padding: 6px 10px; margin: 2px; border: 1px solid #6c757d; border-radius: 4px; white-space: nowrap; cursor: pointer; }
+.preset-btn:hover { border-color: #5a6268; }
+.preset-btn-active { border-color: #28a745; background: #d1e7dd; color: #155724; }
+
+/* === Developer & Webmaster Tools === */
+.dw-section { scroll-margin-top: 90px; }
+.dw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.dw-card { background: var(--tn-surface); border: 1px solid var(--tn-border); border-radius: var(--tn-radius-md); padding: 1.25rem; }
+.dw-card h2 { font-size: 1.1rem; }
+.dw-card textarea { min-height: 110px; }
+.dw-gradient { height: 110px; border-radius: var(--tn-radius-md); border: 1px solid var(--tn-border); }
+
+/* === NU CGPA Calculator — Program / Syllabus / Department / Year Bar === */
+.tn-nu-selector-card {
+  background: var(--tn-surface, #ffffff);
+  border: 1px solid var(--tn-border, #e5e7eb);
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+.tn-nu-selector-label {
+  display: block;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.45rem;
+}
+.tn-nu-selector-card .form-select {
+  border-radius: 0.55rem;
+  border-color: var(--tn-border, #e2e8f0);
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  font-size: 0.94rem;
+  color: #0f172a;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tn-nu-selector-card .form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.tn-nu-selector-card .form-select:disabled {
+  color: #94a3b8;
+  background-color: #ffffff;
+  border-color: #e5e7eb;
+  opacity: 0.95;
+  cursor: not-allowed;
+}
+[data-bs-theme="dark"] .tn-nu-selector-card,
+[data-theme="dark"] .tn-nu-selector-card {
+  background: var(--tn-surface, #1e293b);
+  border-color: var(--tn-border, #334155);
+}
+[data-bs-theme="dark"] .tn-nu-selector-label,
+[data-theme="dark"] .tn-nu-selector-label {
+  color: #94a3b8;
+}
+[data-bs-theme="dark"] .tn-nu-selector-card .form-select,
+[data-theme="dark"] .tn-nu-selector-card .form-select {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+[data-bs-theme="dark"] .tn-nu-selector-card .form-select:disabled,
+[data-theme="dark"] .tn-nu-selector-card .form-select:disabled {
+  background-color: #0f172a;
+  border-color: #1e293b;
+  color: #64748b;
+}
+
+/* === NU CGPA Calculator — Non-Major Subject Picker Card === */
+.tn-nu-nonmajor-card {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 1rem;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.tn-nu-nonmajor-card.is-complete {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.tn-nu-nonmajor-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.tn-nu-nonmajor-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.tn-nu-nonmajor-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+.tn-nu-nonmajor-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tn-nu-nonmajor-card.is-complete .tn-nu-nonmajor-badge {
+  background: #dcfce7;
+  color: #166534;
+}
+.tn-nu-nonmajor-desc {
+  font-size: 0.88rem;
+  color: #475569;
+  margin: 0 0 0.45rem;
+}
+.tn-nu-nonmajor-hint {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #b45309;
+  margin: 0;
+}
+.tn-nu-nonmajor-card.is-complete .tn-nu-nonmajor-hint {
+  color: #15803d;
+}
+.tn-nu-nonmajor-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.tn-nu-nonmajor-btn {
+  appearance: none;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  padding: 0.55rem 1.25rem;
+  min-width: 96px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: all 0.15s ease;
+}
+.tn-nu-nonmajor-btn:hover {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.12);
+}
+.tn-nu-nonmajor-btn.is-selected {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.tn-nu-nonmajor-btn.is-selected:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+.tn-nu-nonmajor-card.is-complete .tn-nu-nonmajor-btn.is-selected {
+  background: #16a34a;
+  border-color: #16a34a;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+}
+.tn-nu-nonmajor-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-card,
+[data-theme="dark"] .tn-nu-nonmajor-card {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-card.is-complete,
+[data-theme="dark"] .tn-nu-nonmajor-card.is-complete {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.4);
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-title,
+[data-theme="dark"] .tn-nu-nonmajor-title {
+  color: #f8fafc;
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-desc,
+[data-theme="dark"] .tn-nu-nonmajor-desc {
+  color: #cbd5e1;
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-hint,
+[data-theme="dark"] .tn-nu-nonmajor-hint {
+  color: #fbbf24;
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-card.is-complete .tn-nu-nonmajor-hint,
+[data-theme="dark"] .tn-nu-nonmajor-card.is-complete .tn-nu-nonmajor-hint {
+  color: #4ade80;
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-badge,
+[data-theme="dark"] .tn-nu-nonmajor-badge {
+  background: #334155;
+  color: #e2e8f0;
+}
+[data-bs-theme="dark"] .tn-nu-nonmajor-btn,
+[data-theme="dark"] .tn-nu-nonmajor-btn {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+/* === NU CGPA Calculator — Courses Table Card === */
+.tn-nu-courses-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
+}
+.tn-nu-courses-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin: 0;
+}
+.tn-nu-courses-meta {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #475569;
+}
+.tn-nu-courses-card {
+  background: var(--tn-surface, #ffffff);
+  border: 1px solid var(--tn-border, #e5e7eb);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+}
+.tn-nu-courses-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+.tn-nu-courses-table thead th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+.tn-nu-courses-table tbody td {
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+.tn-nu-courses-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.tn-nu-courses-table tbody tr:hover {
+  background: #fafcff;
+}
+.tn-nu-col-code {
+  width: 96px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tn-nu-course-title-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+}
+.tn-nu-course-submeta {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  vertical-align: middle;
+}
+.tn-nu-course-submeta.is-nonmajor {
+  background: #fef3c7;
+  color: #92400e;
+}
+.tn-nu-col-credits {
+  width: 96px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+.tn-nu-col-grade {
+  width: 210px;
+}
+.tn-nu-grade-select {
+  border-radius: 0.72rem;
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 2.1rem 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #0f172a;
+  background-color: #ffffff;
+  min-width: 155px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.tn-nu-grade-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.tn-nu-col-points {
+  width: 96px;
+  text-align: right;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tn-nu-col-action {
+  width: 44px;
+  text-align: right;
+}
+.tn-nu-row-del {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.tn-nu-row-del:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+.tn-nu-custom-input {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.35rem;
+  width: 100%;
+  font-weight: 600;
+  color: #0f172a;
+}
+.tn-nu-custom-input:hover,
+.tn-nu-custom-input:focus {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  outline: none;
+}
+.tn-nu-custom-credit {
+  width: 58px;
+  text-align: center;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.tn-nu-custom-credit:hover,
+.tn-nu-custom-credit:focus {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  outline: none;
+}
+[data-bs-theme="dark"] .tn-nu-courses-title,
+[data-theme="dark"] .tn-nu-courses-title,
+[data-bs-theme="dark"] .tn-nu-course-title-text,
+[data-theme="dark"] .tn-nu-course-title-text,
+[data-bs-theme="dark"] .tn-nu-col-points,
+[data-theme="dark"] .tn-nu-col-points {
+  color: #f8fafc;
+}
+[data-bs-theme="dark"] .tn-nu-courses-meta,
+[data-theme="dark"] .tn-nu-courses-meta,
+[data-bs-theme="dark"] .tn-nu-col-credits,
+[data-theme="dark"] .tn-nu-col-credits {
+  color: #cbd5e1;
+}
+[data-bs-theme="dark"] .tn-nu-courses-card,
+[data-theme="dark"] .tn-nu-courses-card {
+  background: var(--tn-surface, #1e293b);
+  border-color: var(--tn-border, #334155);
+}
+[data-bs-theme="dark"] .tn-nu-courses-table thead th,
+[data-theme="dark"] .tn-nu-courses-table thead th {
+  background: #0f172a;
+  color: #94a3b8;
+  border-color: #334155;
+}
+[data-bs-theme="dark"] .tn-nu-courses-table tbody td,
+[data-theme="dark"] .tn-nu-courses-table tbody td {
+  border-color: #334155;
+}
+[data-bs-theme="dark"] .tn-nu-courses-table tbody tr:hover,
+[data-theme="dark"] .tn-nu-courses-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+[data-bs-theme="dark"] .tn-nu-grade-select,
+[data-theme="dark"] .tn-nu-grade-select,
+[data-bs-theme="dark"] .tn-nu-custom-input:hover,
+[data-theme="dark"] .tn-nu-custom-input:focus,
+[data-bs-theme="dark"] .tn-nu-custom-credit:hover,
+[data-theme="dark"] .tn-nu-custom-credit:focus {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+@media (max-width: 640px) {
+  .tn-nu-courses-table thead th,
+  .tn-nu-courses-table tbody td {
+    padding: 0.7rem 0.65rem;
+  }
+  .tn-nu-col-code {
+    width: 72px;
+    font-size: 0.75rem;
+  }
+  .tn-nu-grade-select {
+    min-width: 122px;
+    font-size: 0.82rem;
+    padding: 0.42rem 1.7rem 0.42rem 0.65rem;
+  }
+}
+
+/* === NU CGPA Calculator — Archive-Style Result Sheet Print View === */
+#tn-nu-archive-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
+  body.tn-nu-printing,
+  html:has(body.tn-nu-printing) {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.tn-nu-printing > :not(#tn-nu-archive-root) {
+    display: none !important;
+  }
+
+  body.tn-nu-printing #tn-nu-archive-root,
+  body.tn-nu-printing #tn-nu-archive-root * {
+    visibility: visible !important;
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.tn-nu-printing #tn-nu-archive-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: Arial, "Segoe UI", "Helvetica Neue", sans-serif !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  .tn-nua-sheet {
+    width: 100%;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 2px 0 0;
+  }
+
+  /* Header */
+  .tn-nua-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2.5px solid #1d6fb8;
+    margin-bottom: 12px;
+  }
+
+  .tn-nua-crest {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tn-nua-crest svg {
+    width: 66px;
+    height: 66px;
+    display: block;
+  }
+
+  .tn-nua-header-text {
+    flex: 1 1 auto;
+  }
+
+  .tn-nua-title {
+    margin: 0 0 2px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #1c3a63;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .tn-nua-subtitle {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.3;
+  }
+
+  .tn-nua-badge-pill {
+    display: inline-block;
+    padding: 3px 14px;
+    border: 1.5px solid #1d6fb8;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #1d6fb8;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #ffffff;
+    line-height: 1.3;
+  }
+
+  /* Metadata Cards */
+  .tn-nua-meta-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .tn-nua-meta-row {
+    display: grid;
+    gap: 8px;
+  }
+
+  .tn-nua-meta-row--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tn-nua-meta-row--3 {
+    grid-template-columns: 1fr 1fr 1.25fr;
+  }
+
+  .tn-nua-meta-card {
+    background: #f5f7fa !important;
+    border: 1px solid #e6ecf3;
+    border-radius: 6px;
+    padding: 7px 11px;
+    min-width: 0;
+  }
+
+  .tn-nua-meta-label {
+    font-size: 9px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+
+  .tn-nua-meta-value {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .tn-nua-meta-value--lg {
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .tn-nua-meta-sub {
+    font-size: 9px;
+    color: #475569;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .tn-nua-digit-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+    margin-top: 2px;
+  }
+
+  .tn-nua-digit-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 28px;
+    padding: 0 5px;
+    border: 1.5px solid #1d6fb8;
+    border-radius: 5px;
+    background: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1;
+  }
+
+  .tn-nua-digit-box--dot {
+    min-width: 14px;
+    border-color: transparent;
+    background: transparent !important;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .tn-nua-digit-meta {
+    margin-left: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.25;
+  }
+
+  /* Section Title */
+  .tn-nua-section-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #1d6fb8;
+  }
+
+  .tn-nua-section-head svg {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    display: block;
+  }
+
+  /* Main Bordered Table */
+  .tn-nua-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #8c9baa;
+    margin-bottom: 14px;
+    table-layout: fixed;
+  }
+
+  .tn-nua-table thead th {
+    background: #d8e6f7 !important;
+    color: #0f172a !important;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    padding: 6px 8px;
+    border: 1px solid #8c9baa;
+    line-height: 1.2;
+  }
+
+  .tn-nua-table tbody td {
+    padding: 5.5px 8px;
+    border: 1px solid #aebbc8;
+    font-size: 9.8px;
+    color: #0f172a;
+    background: #ffffff !important;
+    vertical-align: middle;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .tn-nua-table tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tn-nua-col-code {
+    width: 15%;
+    text-align: center !important;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .tn-nua-col-title {
+    width: 53%;
+    text-align: left !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .tn-nua-col-credit {
+    width: 9%;
+    text-align: center !important;
+    white-space: nowrap;
+  }
+
+  .tn-nua-col-grade {
+    width: 12%;
+    text-align: center !important;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .tn-nua-col-points {
+    width: 11%;
+    text-align: center !important;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .tn-nua-col-year {
+    width: 46%;
+    text-align: left !important;
+    font-weight: 600;
+  }
+
+  .tn-nua-col-yr-num {
+    width: 18%;
+    text-align: center !important;
+    font-weight: 700;
+  }
+
+  .tn-nua-table tbody td.tn-nua-grade-fail {
+    color: #b91c1c !important;
+  }
+
+  .tn-nua-prev-row td {
+    background: #f5f7fa !important;
+    color: #334155 !important;
+    font-weight: 700;
+    font-size: 9.5px;
+    padding: 5px 8px;
+    border: 1px solid #8c9baa;
+  }
+
+  .tn-nua-summary-row td {
+    background: #d8e6f7 !important;
+    color: #0f172a !important;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-align: center !important;
+    padding: 6.5px 8px;
+    border: 1px solid #8c9baa;
+    line-height: 1.3;
+  }
+
+  .tn-nua-summary-extra {
+    font-size: 9px;
+    font-weight: 600;
+    color: #334155;
+    margin-left: 8px;
+  }
+
+  /* Compact density when a department has many courses so it fits on 1 A4 page */
+  .tn-nua-sheet.is-compact .tn-nua-table tbody td {
+    padding: 3.5px 6px;
+    font-size: 9px;
+  }
+
+  .tn-nua-sheet.is-compact .tn-nua-table thead th {
+    padding: 4.5px 6px;
+    font-size: 9.2px;
+  }
+
+  /* Bottom Info + Attribution Row */
+  .tn-nua-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 10px;
+    padding-bottom: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tn-nua-note-box {
+    max-width: 320px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 5px;
+    padding: 7px 10px;
+    background: #f8fafc !important;
+    font-size: 8.2px;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .tn-nua-note-title {
+    font-weight: 800;
+    color: #1e3a5f;
+    font-size: 8.5px;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .tn-nua-sign-block {
+    text-align: center;
+    min-width: 175px;
+    font-size: 9.5px;
+    color: #334155;
+    line-height: 1.35;
+  }
+
+  .tn-nua-sign-kicker {
+    font-size: 9px;
+    color: #64748b;
+    margin-bottom: 1px;
+  }
+
+  .tn-nua-sign-main {
+    font-size: 10px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .tn-nua-sign-sub {
+    font-size: 9.2px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  /* Footer Bar */
+  .tn-nua-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 7px;
+    font-size: 8.6px;
+    color: #475569;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tn-nua-footer-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tn-nua-footer-item svg {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
+    display: block;
+  }
+}

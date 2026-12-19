@@ -46,8 +46,12 @@ get_header();
             </p>
 
             <h2 class="h4 fw-bold mt-4 mb-2">5. Modifications to Terms</h2>
+            <?php
+            $tn_contact_page = get_page_by_path('contact-us') ?: get_page_by_path('contact');
+            $tn_contact_url = $tn_contact_page ? get_permalink($tn_contact_page) : home_url('/contact-us/');
+            ?>
             <p class="text-muted mb-0">
-              We reserve the right to update or modify these Terms of Service at any time without prior notice. Continued use of the website after changes are posted constitutes acceptance of the revised terms. For questions, please visit our <a href="<?php echo esc_url(get_permalink(get_page_by_path('contact'))); ?>">Contact Page</a>.
+              We reserve the right to update or modify these Terms of Service at any time without prior notice. Continued use of the website after changes are posted constitutes acceptance of the revised terms. For questions, please visit our <a href="<?php echo esc_url($tn_contact_url); ?>">Contact Page</a>.
             </p>
           </article>
         </div>

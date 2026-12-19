@@ -2250,6 +2250,45 @@ function tn_create_pdf_shortcode() {
               </div>
             </div>
           </section>
+
+          <!-- Page Zoom / Inspect Modal -->
+          <div class="modal fade" id="tnCpdfPreviewModal" tabindex="-1" aria-labelledby="tnCpdfPreviewModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header py-2">
+                  <h2 class="modal-title h6 fw-bold mb-0" id="tnCpdfPreviewModalLabel">Page Preview</h2>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close preview"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="tn-cpdf-modal-stage mb-3">
+                    <img id="tn-cpdf-modal-img" src="" alt="Page full preview">
+                  </div>
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Navigate pages">
+                      <button type="button" id="tn-cpdf-modal-prev" class="btn tn-btn--outline">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i> Previous
+                      </button>
+                      <button type="button" id="tn-cpdf-modal-next" class="btn tn-btn--outline">
+                        Next <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <div id="tn-cpdf-modal-meta" class="small text-muted"></div>
+                    <div class="d-flex gap-1">
+                      <button type="button" id="tn-cpdf-modal-rot-ccw" class="btn btn-sm tn-btn--outline" title="Rotate 90° Left">
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> 90&deg; Left
+                      </button>
+                      <button type="button" id="tn-cpdf-modal-rot-cw" class="btn btn-sm tn-btn--outline" title="Rotate 90° Right">
+                        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> 90&deg; Right
+                      </button>
+                      <button type="button" id="tn-cpdf-modal-delete" class="btn btn-sm tn-btn--outline text-danger" title="Delete this page">
+                        <i class="bi bi-trash3" aria-hidden="true"></i> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
     <?php
     return ob_get_clean();
 }
@@ -10515,3 +10554,328 @@ function tn_youtube_playlist_downloader_shortcode() {
 }
 add_shortcode('tool_youtube_playlist_downloader', 'tn_youtube_playlist_downloader_shortcode');
 add_shortcode('tool_playlist_downloader', 'tn_youtube_playlist_downloader_shortcode');
+
+/**
+ * National University (NU) Bangladesh CGPA Calculator
+ */
+function tn_nu_cgpa_calculator_shortcode() {
+    ob_start();
+    ?>
+    <!-- TOOL AREA START -->
+    <section id="tn-nu-cgpa-workspace" class="tn-tool-workspace" aria-label="NU CGPA Calculator Workspace">
+      <span class="tn-privacy-banner">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        Browser-Based &bull; Official NU / UGC 4.00 Grading Scale &bull; No Data Uploaded
+      </span>
+
+      <div class="tn-step-bar mb-3">
+        <div class="tn-step-bar__item"><span class="tn-step-bar__num">1</span> Choose Mode</div>
+        <div class="tn-step-bar__item"><span class="tn-step-bar__num">2</span> Enter Grades, Marks or Yearly GPA</div>
+        <div class="tn-step-bar__item"><span class="tn-step-bar__num">3</span> View CGPA, Class &amp; Print/Copy</div>
+      </div>
+
+      <!-- Program / Syllabus / Department / Year Selector Bar -->
+      <div class="tn-nu-selector-card mb-4 tn-no-print" aria-label="Select NU Program, Syllabus, Department, and Year">
+        <div class="row g-3 align-items-end">
+          <div class="col-6 col-lg-3">
+            <label for="tn-nu-program" class="tn-nu-selector-label">Program</label>
+            <select id="tn-nu-program" class="form-select">
+              <option value="">Select Program</option>
+            </select>
+          </div>
+          <div class="col-6 col-lg-3">
+            <label for="tn-nu-syllabus" class="tn-nu-selector-label">Syllabus</label>
+            <select id="tn-nu-syllabus" class="form-select" disabled>
+              <option value="">Select Syllabus</option>
+            </select>
+          </div>
+          <div class="col-6 col-lg-3">
+            <label for="tn-nu-department" class="tn-nu-selector-label">Department</label>
+            <select id="tn-nu-department" class="form-select" disabled>
+              <option value="">Select Department</option>
+            </select>
+          </div>
+          <div class="col-6 col-lg-3">
+            <label for="tn-nu-year" class="tn-nu-selector-label">Year</label>
+            <select id="tn-nu-year" class="form-select" disabled>
+              <option value="">Select Year</option>
+            </select>
+          </div>
+        </div>
+        <div id="tn-nu-selector-info" class="small text-muted text-center mt-2 d-none" aria-live="polite"></div>
+      </div>
+
+      <!-- Department-wise Non-Major Subject Picker (Appears after selecting Program/Department/Year) -->
+      <div id="tn-nu-nonmajor-card" class="tn-nu-nonmajor-card mb-4 tn-no-print d-none" role="region" aria-label="Non-Major Subject Selection">
+        <div class="tn-nu-nonmajor-copy">
+          <div class="tn-nu-nonmajor-head">
+            <h3 id="tn-nu-nonmajor-title" class="tn-nu-nonmajor-title">আপনার নন-মেজর সাবজেক্ট বাছাই করুন</h3>
+            <span id="tn-nu-nonmajor-badge" class="tn-nu-nonmajor-badge">০/২</span>
+          </div>
+          <p id="tn-nu-nonmajor-desc" class="tn-nu-nonmajor-desc">
+            যে ২টি বিষয় আপনার নন-মেজর, শুধু সেগুলো ট্যাপ করুন। বাকিটা CGPA-তে হিসাব করা হবে না।
+          </p>
+          <p id="tn-nu-nonmajor-hint" class="tn-nu-nonmajor-hint" aria-live="polite">
+            আর ২টি নন-মেজর সাবজেক্ট বাছাই করলেই নিচের সাবজেক্ট লিস্ট ঠিক হবে।
+          </p>
+        </div>
+        <div id="tn-nu-nonmajor-options" class="tn-nu-nonmajor-options" role="group" aria-label="Non-major subject options"></div>
+      </div>
+
+      <div id="tn-nu-calculator-body" class="d-none">
+      <div class="mb-3">
+        <!-- Subject / Course-wise View -->
+        <div id="tn-nu-pane-subject">
+          <div class="tn-nu-courses-head">
+            <h3 id="tn-nu-courses-heading" class="tn-nu-courses-title">FIRST YEAR COURSES</h3>
+            <div id="tn-nu-courses-meta" class="tn-nu-courses-meta" aria-live="polite">0 of 0 active graded &middot; 0 credits counted</div>
+          </div>
+
+          <div class="tn-nu-courses-card mb-3">
+            <div class="table-responsive">
+              <table class="tn-nu-courses-table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th class="tn-nu-col-code">CODE</th>
+                    <th>COURSE TITLE</th>
+                    <th class="tn-nu-col-credits">CREDITS</th>
+                    <th id="tn-nu-grade-col-header" class="tn-nu-col-grade">GRADE</th>
+                    <th class="tn-nu-col-points">POINTS</th>
+                  </tr>
+                </thead>
+                <tbody id="tn-nu-subject-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Optional Previous CGPA Merge -->
+          <div class="p-3 rounded-3 border bg-light mb-2 tn-no-print">
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" role="switch" id="tn-nu-prev-check">
+              <label class="form-check-label fw-semibold small" for="tn-nu-prev-check">
+                Include Previous Completed CGPA &amp; Credits (to calculate cumulative CGPA)
+              </label>
+            </div>
+            <div id="tn-nu-prev-fields" class="row g-2 mt-2 d-none">
+              <div class="col-6 col-md-4">
+                <label for="tn-nu-prev-cgpa" class="form-label small fw-semibold mb-1">Previous CGPA (0.00–4.00)</label>
+                <input type="number" id="tn-nu-prev-cgpa" class="form-control form-control-sm" min="0" max="4" step="0.01" placeholder="e.g. 3.35">
+              </div>
+              <div class="col-6 col-md-4">
+                <label for="tn-nu-prev-credits" class="form-label small fw-semibold mb-1">Completed Credits</label>
+                <input type="number" id="tn-nu-prev-credits" class="form-control form-control-sm" min="0.5" max="200" step="0.5" placeholder="e.g. 56">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year-wise / Semester-wise View (shown when "All Years / Final" is selected) -->
+        <div id="tn-nu-pane-yearly" class="d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 tn-no-print">
+            <div class="d-flex flex-wrap gap-1" role="group" aria-label="Program presets">
+              <button type="button" class="btn btn-sm tn-btn--primary" data-nu-preset="honours">Honours (4 Years)</button>
+              <button type="button" class="btn btn-sm tn-btn--outline" data-nu-preset="degree">Degree Pass (3 Years)</button>
+              <button type="button" class="btn btn-sm tn-btn--outline" data-nu-preset="masters">Masters (2 Semesters)</button>
+            </div>
+            <button type="button" id="tn-nu-add-year" class="btn btn-sm tn-btn--outline">
+              <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Add Year / Semester
+            </button>
+          </div>
+
+          <div class="table-responsive mb-2">
+            <table class="table table-bordered align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-uppercase text-muted">
+                  <th>Academic Year / Semester</th>
+                  <th style="width: 130px;">Total Credits</th>
+                  <th style="width: 150px;">GPA (0.00–4.00)</th>
+                  <th class="text-center" style="width: 110px;">Weighted Pts</th>
+                  <th class="text-end tn-no-print" style="width: 48px;"></th>
+                </tr>
+              </thead>
+              <tbody id="tn-nu-year-tbody"></tbody>
+            </table>
+          </div>
+          <p class="small text-muted mb-0">
+            <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+            Default Honours credits are 1st: 28, 2nd: 28, 3rd: 32, 4th: 40 (Total 128). You can edit any credit value to match your department syllabus.
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Summary Output Cards (Right after Previous CGPA) -->
+      <div id="tn-nu-results" class="mb-4">
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-md-3">
+            <div class="tn-stat-card h-100 d-flex flex-column justify-content-center">
+              <div id="tn-nu-out-cgpa" class="tn-stat-card__value text-primary">0.00</div>
+              <div class="tn-stat-card__label">CGPA (Out of 4.00)</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="tn-stat-card h-100 d-flex flex-column justify-content-center">
+              <div id="tn-nu-out-letter" class="tn-stat-card__value">—</div>
+              <div class="tn-stat-card__label">Letter Grade</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="tn-stat-card h-100 d-flex flex-column justify-content-center">
+              <div id="tn-nu-out-credits" class="tn-stat-card__value">0</div>
+              <div class="tn-stat-card__label">Total Credits</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="tn-stat-card h-100 d-flex flex-column justify-content-center">
+              <div id="tn-nu-out-points" class="tn-stat-card__value">0.00</div>
+              <div class="tn-stat-card__label">Weighted Grade Points</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tn-result-box">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+            <div>
+              <span class="small text-muted fw-semibold text-uppercase me-2">Class / Division Equivalent:</span>
+              <span id="tn-nu-out-class" class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">—</span>
+            </div>
+            <div class="small text-muted">
+              NU Marks Band: <strong id="tn-nu-out-marks-range" class="text-dark">—</strong>
+            </div>
+          </div>
+          <p id="tn-nu-out-class-detail" class="small text-muted mb-0"></p>
+          <div id="tn-nu-out-failed-note" class="alert alert-danger py-2 px-3 small mt-2 mb-0 d-none" role="alert"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex flex-wrap gap-2 mb-2 tn-no-print">
+        <button type="button" id="tn-nu-copy-btn" class="btn tn-btn--success">
+          <i class="bi bi-clipboard-check" aria-hidden="true"></i> Copy Result
+        </button>
+        <button type="button" id="tn-nu-print-btn" class="btn tn-btn--outline">
+          <i class="bi bi-printer" aria-hidden="true"></i> Print / Save PDF
+        </button>
+        <button type="button" id="tn-nu-reset-btn" class="btn tn-btn--outline text-danger">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
+        </button>
+      </div>
+      </div>
+    </section>
+    <!-- TOOL AREA END -->
+
+    <?php toolnest_render_incontent_ad_slot(); ?>
+
+    <!-- Official NU Grading Scale Table -->
+    <section class="tn-card mb-4" aria-labelledby="nu-scale-heading">
+      <h2 id="nu-scale-heading" class="tn-section-title">National University (NU) Official Grading Scale (4.00)</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr class="small text-uppercase text-muted">
+              <th>Numerical Marks (%)</th>
+              <th>Letter Grade</th>
+              <th>Grade Point</th>
+              <th>Class Equivalent (Final CGPA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>80% and above</td><td><strong>A+</strong></td><td>4.00</td><td rowspan="5" class="align-middle"><strong>1st Class</strong><br><span class="small text-muted">CGPA 3.00 – 4.00</span></td></tr>
+            <tr><td>75% to less than 80%</td><td><strong>A</strong></td><td>3.75</td></tr>
+            <tr><td>70% to less than 75%</td><td><strong>A-</strong></td><td>3.50</td></tr>
+            <tr><td>65% to less than 70%</td><td><strong>B+</strong></td><td>3.25</td></tr>
+            <tr><td>60% to less than 65%</td><td><strong>B</strong></td><td>3.00</td></tr>
+            <tr><td>55% to less than 60%</td><td><strong>B-</strong></td><td>2.75</td><td rowspan="3" class="align-middle"><strong>2nd Class</strong><br><span class="small text-muted">CGPA 2.25 – 2.99</span></td></tr>
+            <tr><td>50% to less than 55%</td><td><strong>C+</strong></td><td>2.50</td></tr>
+            <tr><td>45% to less than 50%</td><td><strong>C</strong></td><td>2.25</td></tr>
+            <tr><td>40% to less than 45%</td><td><strong>D</strong></td><td>2.00</td><td><strong>3rd Class / Pass</strong> (2.00 – 2.24)</td></tr>
+            <tr><td>Less than 40%</td><td><strong class="text-danger">F</strong></td><td>0.00</td><td class="text-danger">Fail (Below 2.00)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tn-card mb-4" aria-labelledby="nu-howto-heading">
+      <h2 id="nu-howto-heading" class="tn-section-title">How to Calculate NU CGPA</h2>
+      <p class="text-muted">
+        National University Bangladesh calculates both yearly GPA and final CGPA using a <strong>credit-weighted average</strong> formula:
+      </p>
+      <div class="p-3 rounded-3 bg-light border mb-3 font-monospace small">
+        CGPA = &Sigma;(Course Credit &times; Grade Point) &divide; Total Credits
+      </div>
+      <ol class="mb-0 ps-3">
+        <li class="mb-2"><strong>Subject / Course-wise Mode:</strong> Choose each subject's credit and either pick its Letter Grade (<code>A+</code> to <code>F</code>) or switch to <strong>Enter Marks (%)</strong> to auto-convert marks. Optionally toggle <em>Include Previous Completed CGPA</em> to compute your updated cumulative CGPA.</li>
+        <li class="mb-2"><strong>Year-wise Mode:</strong> Select <strong>Honours (4 Years)</strong>, <strong>Degree Pass (3 Years)</strong>, or <strong>Masters (2 Semesters)</strong> and enter each year's GPA and credit total.</li>
+        <li><strong>Target CGPA Planner:</strong> Enter your current CGPA, completed credits, upcoming credits, and desired final CGPA to see the exact GPA needed next year.</li>
+      </ol>
+    </section>
+
+    <section class="mb-4" aria-labelledby="nu-faq-heading">
+      <h2 id="nu-faq-heading" class="tn-section-title">Frequently Asked Questions</h2>
+      <div class="accordion tn-faq" id="nuCgpaFaqAccordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="nuFaq1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#nuFaqCol1" aria-expanded="true" aria-controls="nuFaqCol1">
+              1. How many credits are in a National University 4-year Honours degree?
+            </button>
+          </h3>
+          <div id="nuFaqCol1" class="accordion-collapse collapse show" aria-labelledby="nuFaq1" data-bs-parent="#nuCgpaFaqAccordion">
+            <div class="accordion-body text-muted">
+              A standard NU 4-year Honours program typically totals <strong>128 credits</strong> (1st Year: 28, 2nd Year: 28, 3rd Year: 32, 4th Year: 40). Because some science and lab-heavy departments use slightly different credit totals, every credit field in this calculator is editable.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="nuFaq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nuFaqCol2" aria-expanded="false" aria-controls="nuFaqCol2">
+              2. What CGPA is required for 1st Class, 2nd Class, and 3rd Class at NU?
+            </button>
+          </h3>
+          <div id="nuFaqCol2" class="accordion-collapse collapse" aria-labelledby="nuFaq2" data-bs-parent="#nuCgpaFaqAccordion">
+            <div class="accordion-body text-muted">
+              Under NU's grading system, <strong>3.00 to 4.00</strong> is equivalent to <strong>First Class</strong>, <strong>2.25 to 2.99</strong> is <strong>Second Class</strong>, and <strong>2.00 to 2.24</strong> is <strong>Third Class / Pass</strong>. A CGPA below 2.00 is considered a fail.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="nuFaq3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nuFaqCol3" aria-expanded="false" aria-controls="nuFaqCol3">
+              3. What is the passing mark in National University exams?
+            </button>
+          </h3>
+          <div id="nuFaqCol3" class="accordion-collapse collapse" aria-labelledby="nuFaq3" data-bs-parent="#nuCgpaFaqAccordion">
+            <div class="accordion-body text-muted">
+              The minimum passing mark for a course is <strong>40%</strong>, which corresponds to letter grade <strong>D (2.00)</strong>. Scores below 40% receive an <strong>F (0.00)</strong> grade and must be cleared through an improvement/retake exam.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="nuFaq4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nuFaqCol4" aria-expanded="false" aria-controls="nuFaqCol4">
+              4. Does National University have an official CGPA to percentage formula?
+            </button>
+          </h3>
+          <div id="nuFaqCol4" class="accordion-collapse collapse" aria-labelledby="nuFaq4" data-bs-parent="#nuCgpaFaqAccordion">
+            <div class="accordion-body text-muted">
+              No. National University does not publish a single official formula to convert CGPA to an exact percentage. Instead, this calculator displays the official <strong>NU Marks Band</strong> matching your CGPA (for example, 3.50–3.74 corresponds to 70%–74%).
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="nuFaq5">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nuFaqCol5" aria-expanded="false" aria-controls="nuFaqCol5">
+              5. Are my academic grades or results saved or uploaded anywhere?
+            </button>
+          </h3>
+          <div id="nuFaqCol5" class="accordion-collapse collapse" aria-labelledby="nuFaq5" data-bs-parent="#nuCgpaFaqAccordion">
+            <div class="accordion-body text-muted">
+              No. All calculations run directly in your browser using JavaScript. Your grades, marks, and credits are never uploaded to or stored on our server.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <?php
+    return ob_get_clean();
+}
+add_shortcode('tool_nu_cgpa_calculator', 'tn_nu_cgpa_calculator_shortcode');
+add_shortcode('tool_cgpa_calculator', 'tn_nu_cgpa_calculator_shortcode');

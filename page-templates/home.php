@@ -218,7 +218,7 @@ get_header(); ?>
             <div class="col-lg-5">
               <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill mb-2">Built for Speed
                 &amp; Trust</span>
-              <h2 id="why-toolnest-heading" class="tn-section-title">Why Thousands Choose ToolZebra</h2>
+              <h2 id="why-toolnest-heading" class="tn-section-title">Why Choose ToolZebra</h2>
               <p class="text-muted mb-0">
                 We engineered ToolZebra around a simple promise: every tool works in 3 effortless steps—input, action,
                 and result—without forcing you to create an account or risk your confidential files on unknown cloud
@@ -339,9 +339,7 @@ get_header(); ?>
                 <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo"
                   data-bs-parent="#homeFaqAccordion">
                   <div class="accordion-body text-muted">
-                    Never. All 10 tools run 100% client-side inside your web browser using modern JavaScript and HTML5
-                    Canvas APIs. Your personal photos, passport scans, PDF contracts, and customer invoices never leave
-                    your phone or computer.
+                    Most of our tools run in your browser using JavaScript, so your files are processed on your device and are not uploaded to our servers. A few tools, such as the YouTube downloaders, need to contact a server to work.
                   </div>
                 </div>
               </div>

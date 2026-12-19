@@ -6,6 +6,17 @@
 (function () {
   'use strict';
 
+  const ALT_SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
+  function getAltWorkerUrl() {
+    if (ALT_SCRIPT_SRC) {
+      return new URL('./image-alt-text-generator-worker.js', ALT_SCRIPT_SRC).href;
+    }
+    if (window.toolnestToolsAssetsUrl) {
+      return new URL('image-alt-text-generator-worker.js', window.toolnestToolsAssetsUrl).href;
+    }
+    return new URL('./image-alt-text-generator-worker.js', window.location.href).href;
+  }
+
   const MAX_FILE_SIZE = 20 * 1024 * 1024;
   const MAX_IMAGE_PIXELS = 16000000;
 
@@ -351,7 +362,7 @@
      */
     async function runMainThreadAiVision(dataUrl) {
       if (!mainThreadCaptionerPromise) {
-        const mod = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+        const mod = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js');
         mod.env.allowLocalModels = false;
         if (mod.env.backends && mod.env.backends.onnx && mod.env.backends.onnx.wasm) {
           mod.env.backends.onnx.wasm.numThreads = 1;
@@ -418,7 +429,7 @@
 
       try {
         if (!worker) {
-          worker = new Worker('../../assets/js/tools/image-alt-text-generator-worker.js', { type: 'module' });
+          worker = new Worker(getAltWorkerUrl(), { type: 'module' });
           worker.addEventListener('message', function (event) {
             const message = event.data || {};
             if (message.type === 'progress') {

@@ -36,8 +36,12 @@ get_header();
             </p>
 
             <h2 class="h4 fw-bold mt-4 mb-2">4. Consent &amp; Contact</h2>
+            <?php
+            $tn_contact_page = get_page_by_path('contact-us') ?: get_page_by_path('contact');
+            $tn_contact_url = $tn_contact_page ? get_permalink($tn_contact_page) : home_url('/contact-us/');
+            ?>
             <p class="text-muted mb-0">
-              By using our website, you hereby consent to our Disclaimer and agree to its terms. Should you have any questions regarding this Disclaimer, please contact us via our <a href="<?php echo esc_url(get_permalink(get_page_by_path('contact'))); ?>">Contact Page</a>.
+              By using our website, you hereby consent to our Disclaimer and agree to its terms. Should you have any questions regarding this Disclaimer, please contact us via our <a href="<?php echo esc_url($tn_contact_url); ?>">Contact Page</a>.
             </p>
           </article>
         </div>

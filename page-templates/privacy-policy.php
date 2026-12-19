@@ -14,7 +14,7 @@ get_header();
 
           <article class="tn-card p-4 p-lg-5">
             <h1 class="tn-page-title">Privacy Policy</h1>
-            <p class="small text-muted mb-4">Last Updated: October 26, 2026</p>
+            <p class="small text-muted mb-4">Last Updated: December 26, 2026</p>
 
             <p class="text-muted">
               At <strong>ToolZebra</strong> (accessible from <code>https://toolzebra.xyz/</code>), protecting the privacy of our visitors is one of our highest priorities. This Privacy Policy document outlines the types of information that are collected and recorded by ToolZebra and how we handle files and data processed through our web utilities.
@@ -53,8 +53,12 @@ get_header();
             </p>
 
             <h2 class="h4 fw-bold mt-4 mb-2">6. Contact Us</h2>
+            <?php
+            $tn_contact_page = get_page_by_path('contact-us') ?: get_page_by_path('contact');
+            $tn_contact_url = $tn_contact_page ? get_permalink($tn_contact_page) : home_url('/contact-us/');
+            ?>
             <p class="text-muted mb-0">
-              If you have additional questions or require more information about our Privacy Policy, please contact us via our <a href="<?php echo esc_url(get_permalink(get_page_by_path('contact'))); ?>">Contact Page</a> or email <a href="mailto:support@toolzebra.xyz">support@toolzebra.xyz</a>.
+              If you have additional questions or require more information about our Privacy Policy, please contact us via our <a href="<?php echo esc_url($tn_contact_url); ?>">Contact Page</a> or email <a href="mailto:support@toolzebra.xyz">support@toolzebra.xyz</a>.
             </p>
           </article>
         </div>

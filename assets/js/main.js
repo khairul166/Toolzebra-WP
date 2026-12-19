@@ -391,6 +391,15 @@
       icon: 'fa-solid fa-file-zipper',
       desc: 'Download full YouTube playlists as a single .ZIP file in multiple Audio (MP3 320/256/192/128kbps, WAV, FLAC, M4A, OPUS) and Video (4K, 1440p, 1080p, 720p MP4/WEBM) formats.',
       keywords: 'youtube playlist downloader, playlist to zip, youtube playlist to mp3 zip, download full youtube playlist mp4'
+    },
+    {
+      id: 'nu-cgpa-calculator',
+      name: 'NU CGPA Calculator (National University BD)',
+      url: '/tool/nu-cgpa-calculator/',
+      category: 'Converters',
+      icon: 'fa-solid fa-graduation-cap',
+      desc: 'Calculate National University (NU) Bangladesh Honours, Degree Pass & Masters GPA/CGPA on the official 4.00 scale with subject-wise, year-wise, and target CGPA modes.',
+      keywords: 'nu cgpa calculator, national university cgpa, nu honours cgpa calculator, bd cgpa calculator 4.00, এনইউ সিজিপিএ ক্যালকুলেটর'
     }
   ];
 
@@ -1038,7 +1047,7 @@
     initSiteAnimations();
   });
 
-  window.ToolNest = {
+  const api = {
     tools: TOOLS_REGISTRY,
     showToast: showToast,
     copyToClipboard: copyToClipboard,
@@ -1047,4 +1056,6 @@
     setupDropzone: setupDropzone,
     escapeHtml: escapeHtml
   };
+  window.ToolNest = api;
+  window.ToolZebra = api;
 })();

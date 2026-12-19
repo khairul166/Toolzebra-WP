@@ -6,6 +6,7 @@ require_once get_theme_file_path('/inc/tool-post-type.php');
 require_once get_theme_file_path('/inc/shortcodes.php');
 require_once get_theme_file_path('/inc/widgets.php');
 require_once get_theme_file_path('/inc/youtube-downloader.php');
+require_once get_theme_file_path('/inc/demo-importer.php');
 
 function toolnest_page_breadcrumb()
 {

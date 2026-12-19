@@ -60,9 +60,12 @@ function toolnest_enqueue_assets()
 
     $all_tools_page = get_page_by_path('all-tools');
     $all_tools_url = $all_tools_page ? get_permalink($all_tools_page) : home_url('/all-tools/');
+    $tools_assets_url = trailingslashit(get_theme_file_uri('/assets/js/tools/'));
     wp_add_inline_script(
         'toolnest-main',
-        'window.toolnestToolsUrl = ' . wp_json_encode($all_tools_url) . '; window.toolnestAjaxUrl = ' . wp_json_encode(admin_url('admin-ajax.php')) . ';',
+        'window.toolnestToolsUrl = ' . wp_json_encode($all_tools_url)
+            . '; window.toolnestAjaxUrl = ' . wp_json_encode(admin_url('admin-ajax.php'))
+            . '; window.toolnestToolsAssetsUrl = ' . wp_json_encode($tools_assets_url) . ';',
         'before'
     );
 

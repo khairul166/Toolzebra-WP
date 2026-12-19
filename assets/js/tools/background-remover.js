@@ -1,3 +1,15 @@
+(function () {
+const BG_SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
+function getBgWorkerUrl() {
+  if (BG_SCRIPT_SRC) {
+    return new URL('./background-remover-worker.js', BG_SCRIPT_SRC).href;
+  }
+  if (window.toolnestToolsAssetsUrl) {
+    return new URL('background-remover-worker.js', window.toolnestToolsAssetsUrl).href;
+  }
+  return new URL('./background-remover-worker.js', window.location.href).href;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   const fileInput = document.getElementById('tn-bg-file');
   const dropzone = document.getElementById('tn-bg-dropzone');
@@ -76,11 +88,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function getWorker() {
     if (!worker) {
-      worker = new Worker(new URL('./background-remover-worker.js', import.meta.url), { type: 'module' });
+      worker = new Worker(getBgWorkerUrl(), { type: 'module' });
       worker.addEventListener('message', handleWorkerMessage);
       worker.addEventListener('error', function (event) {
         setBusy(false);
-        setStatus('Background removal failed to start. Check your connection and try again. ' + event.message, 'danger');
+        setStatus('Background removal failed to start. Check your connection and try again. ' + (event.message || ''), 'danger');
       });
     }
     return worker;
@@ -254,3 +266,4 @@ document.addEventListener('DOMContentLoaded', function () {
     revokeUrl(resultUrl);
   });
 });
+})();

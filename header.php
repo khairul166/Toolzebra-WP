@@ -63,7 +63,7 @@
             "name": "Do my uploaded photos, PDFs, or invoices leave my device?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Never. All tools run 100% inside your web browser using client-side JavaScript and HTML5 Canvas. Your personal files, passport photos, and financial documents never get uploaded to any remote server."
+              "text": "Most of our tools run in your browser using JavaScript, so your files are processed on your device and are not uploaded to our servers. A few tools, such as the YouTube downloaders, need to contact a server to work."
             }
           },
           {

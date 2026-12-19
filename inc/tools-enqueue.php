@@ -1,402 +1,318 @@
 <?php
-function tools_enqueue_scripts() {
+if (!defined('ABSPATH')) {
+    exit;
+}
 
-    if (is_singular('tool') && 'cv-maker' === get_post_field('post_name', get_queried_object_id())) {
-        $style_path = get_theme_file_path('/assets/css/cv-style.css');
+function tools_enqueue_scripts()
+{
+    $queried_post = get_queried_object();
+    $post_slug = ($queried_post instanceof WP_Post) ? (string) $queried_post->post_name : '';
+    $post_content = ($queried_post instanceof WP_Post) ? (string) $queried_post->post_content : '';
+
+    // Tool-specific CSS (Background Remover checkerboard, Create PDF grid/modal, Document Scanner, Protect PDF, Meta Tag, Robots.txt, Dev Tools)
+    $extra_css_path = get_theme_file_path('/assets/css/tools-extra.css');
+    if (file_exists($extra_css_path)) {
         wp_enqueue_style(
-            'tools-cv-style',
-            get_theme_file_uri('/assets/css/cv-style.css'),
+            'tools-extra-style',
+            get_theme_file_uri('/assets/css/tools-extra.css'),
             ['toolnest-main'],
-            filemtime($style_path)
+            filemtime($extra_css_path)
         );
     }
 
-    $script_path = get_theme_file_path('/assets/js/tools/age-calculator.js');
+    if (is_singular('tool') && 'cv-maker' === $post_slug || has_shortcode($post_content, 'tool_cv_maker')) {
+        $style_path = get_theme_file_path('/assets/css/cv-style.css');
+        if (file_exists($style_path)) {
+            wp_enqueue_style(
+                'tools-cv-style',
+                get_theme_file_uri('/assets/css/cv-style.css'),
+                ['toolnest-main'],
+                filemtime($style_path)
+            );
+        }
+    }
 
-    wp_enqueue_script(
-        'tools-age-calculator',
-        get_theme_file_uri('/assets/js/tools/age-calculator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
+    // Register external CDN libraries required by PDF, Word, Excel, ZIP, and QR tools
+    wp_register_script(
+        'toolnest-jszip',
+        'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+        [],
+        '3.10.1',
+        true
+    );
+    wp_register_script(
+        'toolnest-pdfjs',
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+        [],
+        '3.11.174',
+        true
+    );
+    wp_add_inline_script(
+        'toolnest-pdfjs',
+        'if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }',
+        'after'
+    );
+    wp_register_script(
+        'toolnest-pdflib',
+        'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+        [],
+        '1.17.1',
+        true
+    );
+    wp_register_script(
+        'toolnest-qrcode',
+        'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',
+        [],
+        '1.4.4',
+        true
+    );
+    wp_register_script(
+        'toolnest-docx-preview',
+        'https://cdn.jsdelivr.net/npm/docx-preview@0.1.20/dist/docx-preview.min.js',
+        ['toolnest-jszip'],
+        '0.1.20',
+        true
+    );
+    wp_register_script(
+        'toolnest-html2canvas',
+        'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+        [],
+        '1.4.1',
         true
     );
 
-    $script_path = get_theme_file_path('/assets/js/tools/amount-to-words.js');
-    wp_enqueue_script(
-        'tools-amount-to-words',
-        get_theme_file_uri('/assets/js/tools/amount-to-words.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+    // Map every tool script to its matching shortcodes, slugs, and CDN dependencies
+    $tools_map = [
+        'age-calculator' => [
+            'shortcodes' => ['tool_age_calculator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'amount-to-words' => [
+            'shortcodes' => ['tool_amount_to_words'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'background-remover' => [
+            'shortcodes' => ['tool_background_remover'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'bangla-typing-test' => [
+            'shortcodes' => ['tool_bangla_typing_test'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'bijoy-to-unicode' => [
+            'shortcodes' => ['tool_bijoy_to_unicode'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'bold-text-generator' => [
+            'shortcodes' => ['tool_bold_text_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'bulk-image-resizer' => [
+            'shortcodes' => ['tool_bulk_image_resizer'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-jszip'],
+        ],
+        'color-picker' => [
+            'shortcodes' => ['tool_color_picker'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'create-pdf' => [
+            'shortcodes' => ['tool_create_pdf'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdfjs', 'toolnest-pdflib'],
+        ],
+        'currency-converter' => [
+            'shortcodes' => ['tool_currency_converter'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'cv-maker' => [
+            'shortcodes' => ['tool_cv_maker'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'developer-webmaster-tools' => [
+            'shortcodes' => ['tool_developer_webmaster_tools'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'discount-vat-profit-calculator' => [
+            'shortcodes' => ['tool_discount_vat_profit_calculator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'document-scanner' => [
+            'shortcodes' => ['tool_document_scanner'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdflib'],
+        ],
+        'excel-to-pdf' => [
+            'shortcodes' => ['tool_excel_to_pdf'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-jszip', 'toolnest-pdflib'],
+        ],
+        'image-alt-text-generator' => [
+            'shortcodes' => ['tool_image_alt_text_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'image-compressor' => [
+            'shortcodes' => ['tool_image_compressor'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'image-format-converter' => [
+            'shortcodes' => ['tool_image_format_converter'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-jszip'],
+        ],
+        'image-resizer' => [
+            'shortcodes' => ['tool_image_resizer'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'image-to-pdf' => [
+            'shortcodes' => ['tool_image_to_pdf'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdflib'],
+        ],
+        'image-upscaler' => [
+            'shortcodes' => ['tool_image_upscaler'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'invoice-generator' => [
+            'shortcodes' => ['tool_invoice_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'json-formatter' => [
+            'shortcodes' => ['tool_json_formatter'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'land-area-converter' => [
+            'shortcodes' => ['tool_land_area_converter'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'loan-emi-fdr-dps-calculator' => [
+            'shortcodes' => ['tool_loan_emi_fdr_dps_calculator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'lorem-ipsum-generator' => [
+            'shortcodes' => ['tool_lorem_ipsum_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'meta-tag-generator' => [
+            'shortcodes' => ['tool_meta_tag_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'passport-photo-maker' => [
+            'shortcodes' => ['tool_passport_photo_maker'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'password-generator' => [
+            'shortcodes' => ['tool_password_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'pdf-merge-split' => [
+            'shortcodes' => ['tool_pdf_merge_split'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdflib'],
+        ],
+        'pdf-to-excel' => [
+            'shortcodes' => ['tool_pdf_to_excel'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdfjs', 'toolnest-jszip'],
+        ],
+        'pdf-to-jpg' => [
+            'shortcodes' => ['tool_pdf_to_jpg'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdfjs', 'toolnest-jszip'],
+        ],
+        'pdf-to-word' => [
+            'shortcodes' => ['tool_pdf_to_word'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdfjs', 'toolnest-jszip'],
+        ],
+        'protect-pdf' => [
+            'shortcodes' => ['tool_protect_pdf'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-pdfjs', 'toolnest-pdflib'],
+        ],
+        'qr-code-generator' => [
+            'shortcodes' => ['tool_qr_code_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-qrcode'],
+        ],
+        'robots-txt-generator' => [
+            'shortcodes' => ['tool_robots_txt_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'signature-maker' => [
+            'shortcodes' => ['tool_signature_maker'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'text-tools' => [
+            'shortcodes' => ['tool_text_tools'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'utm-link-builder' => [
+            'shortcodes' => ['tool_utm_link_builder'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'whatsapp-link-generator' => [
+            'shortcodes' => ['tool_whatsapp_link_generator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'word-to-pdf' => [
+            'shortcodes' => ['tool_word_to_pdf'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main', 'toolnest-jszip', 'toolnest-docx-preview', 'toolnest-html2canvas', 'toolnest-pdflib'],
+        ],
+        'video-to-audio' => [
+            'shortcodes' => ['tool_video_to_audio', 'tool_youtube_downloader'],
+            'slugs' => ['youtube-downloader', 'video-to-audio'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'youtube-playlist-downloader' => [
+            'shortcodes' => ['tool_youtube_playlist_downloader', 'tool_playlist_downloader'],
+            'slugs' => ['youtube-playlist-downloader'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+        'nu-cgpa-calculator' => [
+            'shortcodes' => ['tool_nu_cgpa_calculator', 'tool_cgpa_calculator'],
+            'slugs' => ['nu-cgpa-calculator', 'cgpa-calculator'],
+            'deps' => ['toolnest-bootstrap', 'toolnest-main'],
+        ],
+    ];
 
-    $script_path = get_theme_file_path('/assets/js/tools/background-remover.js');
-    wp_enqueue_script(
-        'tools-background-remover',
-        get_theme_file_uri('/assets/js/tools/background-remover.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+    foreach ($tools_map as $script_key => $cfg) {
+        $should_load = false;
 
-    $script_path = get_theme_file_path('/assets/js/tools/bangla-typing-test.js');
-    wp_enqueue_script(
-        'tools-bangla-typing-test',
-        get_theme_file_uri('/assets/js/tools/bangla-typing-test.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+        $slugs = isset($cfg['slugs']) ? $cfg['slugs'] : [$script_key];
+        if ('' !== $post_slug && in_array($post_slug, $slugs, true)) {
+            $should_load = true;
+        }
 
-    $script_path = get_theme_file_path('/assets/js/tools/bijoy-to-unicode.js');
-    wp_enqueue_script(
-        'tools-bijoy-to-unicode',
-        get_theme_file_uri('/assets/js/tools/bijoy-to-unicode.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+        if (!$should_load && '' !== $post_content && !empty($cfg['shortcodes'])) {
+            foreach ($cfg['shortcodes'] as $sc_tag) {
+                if (has_shortcode($post_content, $sc_tag)) {
+                    $should_load = true;
+                    break;
+                }
+            }
+        }
 
-    $script_path = get_theme_file_path('/assets/js/tools/bold-text-generator.js');
-    wp_enqueue_script(
-        'tools-bold-text-generator',
-        get_theme_file_uri('/assets/js/tools/bold-text-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+        if (!$should_load) {
+            continue;
+        }
 
-    $script_path = get_theme_file_path('/assets/js/tools/bulk-image-resizer.js');
-    wp_enqueue_script(
-        'tools-bulk-image-resizer',
-        get_theme_file_uri('/assets/js/tools/bulk-image-resizer.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+        $rel_path = '/assets/js/tools/' . $script_key . '.js';
+        $script_path = get_theme_file_path($rel_path);
+        if (!file_exists($script_path)) {
+            continue;
+        }
 
-    $script_path = get_theme_file_path('/assets/js/tools/color-picker.js');
-    wp_enqueue_script(
-        'tools-color-picker',
-        get_theme_file_uri('/assets/js/tools/color-picker.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+        wp_enqueue_script(
+            'tools-' . $script_key,
+            get_theme_file_uri($rel_path),
+            $cfg['deps'],
+            filemtime($script_path),
+            true
+        );
 
-    $script_path = get_theme_file_path('/assets/js/tools/create-pdf.js');
-    wp_enqueue_script(
-        'tools-create-pdf',
-        get_theme_file_uri('/assets/js/tools/create-pdf.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/currency-converter.js');
-    wp_enqueue_script(
-        'tools-currency-converter',
-        get_theme_file_uri('/assets/js/tools/currency-converter.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/cv-maker.js');
-    wp_enqueue_script(
-        'tools-cv-maker',
-        get_theme_file_uri('/assets/js/tools/cv-maker.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/developer-webmaster-tools.js');
-    wp_enqueue_script(
-        'tools-developer-webmaster-tools',
-        get_theme_file_uri('/assets/js/tools/developer-webmaster-tools.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/discount-vat-profit-calculator.js');
-    wp_enqueue_script(
-        'tools-discount-vat-profit-calculator',
-        get_theme_file_uri('/assets/js/tools/discount-vat-profit-calculator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/document-scanner.js');
-    wp_enqueue_script(
-        'tools-document-scanner',
-        get_theme_file_uri('/assets/js/tools/document-scanner.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/excel-to-pdf.js');
-    wp_enqueue_script(
-        'tools-excel-to-pdf',
-        get_theme_file_uri('/assets/js/tools/excel-to-pdf.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/image-alt-text-generator.js');
-    wp_enqueue_script(
-        'tools-image-alt-text-generator',
-        get_theme_file_uri('/assets/js/tools/image-alt-text-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/image-compressor.js');
-    wp_enqueue_script(
-        'tools-image-compressor',
-        get_theme_file_uri('/assets/js/tools/image-compressor.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/image-format-converter.js');
-    wp_enqueue_script(
-        'tools-image-format-converter',
-        get_theme_file_uri('/assets/js/tools/image-format-converter.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/image-resizer.js');
-    wp_enqueue_script(
-        'tools-image-resizer',
-        get_theme_file_uri('/assets/js/tools/image-resizer.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/image-to-pdf.js');
-    wp_enqueue_script(
-        'tools-image-to-pdf',
-        get_theme_file_uri('/assets/js/tools/image-to-pdf.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/image-upscaler.js');
-    wp_enqueue_script(
-        'tools-image-upscaler',
-        get_theme_file_uri('/assets/js/tools/image-upscaler.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/invoice-generator.js');
-    wp_enqueue_script(
-        'tools-invoice-generator',
-        get_theme_file_uri('/assets/js/tools/invoice-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/json-formatter.js');
-    wp_enqueue_script(
-        'tools-json-formatter',
-        get_theme_file_uri('/assets/js/tools/json-formatter.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/land-area-converter.js');
-    wp_enqueue_script(
-        'tools-land-area-converter',
-        get_theme_file_uri('/assets/js/tools/land-area-converter.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/loan-emi-fdr-dps-calculator.js');
-    wp_enqueue_script(
-        'tools-loan-emi-fdr-dps-calculator',
-        get_theme_file_uri('/assets/js/tools/loan-emi-fdr-dps-calculator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/lorem-ipsum-generator.js');
-    wp_enqueue_script(
-        'tools-lorem-ipsum-generator',
-        get_theme_file_uri('/assets/js/tools/lorem-ipsum-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/meta-tag-generator.js');
-    wp_enqueue_script(
-        'tools-meta-tag-generator',
-        get_theme_file_uri('/assets/js/tools/meta-tag-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/passport-photo-maker.js');
-    wp_enqueue_script(
-        'tools-passport-photo-maker',
-        get_theme_file_uri('/assets/js/tools/passport-photo-maker.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/password-generator.js');
-    wp_enqueue_script(
-        'tools-password-generator',
-        get_theme_file_uri('/assets/js/tools/password-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/pdf-merge-split.js');
-    wp_enqueue_script(
-        'tools-pdf-merge-split',
-        get_theme_file_uri('/assets/js/tools/pdf-merge-split.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/pdf-to-excel.js');
-    wp_enqueue_script(
-        'tools-pdf-to-excel',
-        get_theme_file_uri('/assets/js/tools/pdf-to-excel.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/pdf-to-jpg.js');
-    wp_enqueue_script(
-        'tools-pdf-to-jpg',
-        get_theme_file_uri('/assets/js/tools/pdf-to-jpg.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/pdf-to-word.js');
-    wp_enqueue_script(
-        'tools-pdf-to-word',
-        get_theme_file_uri('/assets/js/tools/pdf-to-word.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/protect-pdf.js');
-    wp_enqueue_script(
-        'tools-protect-pdf',
-        get_theme_file_uri('/assets/js/tools/protect-pdf.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/qr-code-generator.js');
-    wp_enqueue_script(
-        'tools-qr-code-generator',
-        get_theme_file_uri('/assets/js/tools/qr-code-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/robots-txt-generator.js');
-    wp_enqueue_script(
-        'tools-robots-txt-generator',
-        get_theme_file_uri('/assets/js/tools/robots-txt-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/signature-maker.js');
-    wp_enqueue_script(
-        'tools-signature-maker',
-        get_theme_file_uri('/assets/js/tools/signature-maker.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/text-tools.js');
-    wp_enqueue_script(
-        'tools-text-tools',
-        get_theme_file_uri('/assets/js/tools/text-tools.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/utm-link-builder.js');
-    wp_enqueue_script(
-        'tools-utm-link-builder',
-        get_theme_file_uri('/assets/js/tools/utm-link-builder.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/whatsapp-link-generator.js');
-    wp_enqueue_script(
-        'tools-whatsapp-link-generator',
-        get_theme_file_uri('/assets/js/tools/whatsapp-link-generator.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/word-to-pdf.js');
-    wp_enqueue_script(
-        'tools-word-to-pdf',
-        get_theme_file_uri('/assets/js/tools/word-to-pdf.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/video-to-audio.js');
-    wp_enqueue_script(
-        'tools-video-to-audio',
-        get_theme_file_uri('/assets/js/tools/video-to-audio.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
-
-    $script_path = get_theme_file_path('/assets/js/tools/youtube-playlist-downloader.js');
-    wp_enqueue_script(
-        'tools-youtube-playlist-downloader',
-        get_theme_file_uri('/assets/js/tools/youtube-playlist-downloader.js'),
-        ['toolnest-bootstrap'],
-        filemtime($script_path),
-        true
-    );
+        // Inject authoritative NU syllabus JSON directly on the NU CGPA Calculator page
+        if ('nu-cgpa-calculator' === $script_key) {
+            $nu_json_path = get_theme_file_path('/data/nu-honours-cgpa-data.json');
+            if (file_exists($nu_json_path)) {
+                $nu_decoded = json_decode((string) file_get_contents($nu_json_path), true);
+                if (is_array($nu_decoded)) {
+                    wp_add_inline_script(
+                        'tools-' . $script_key,
+                        'window.toolnestNuCgpaData = ' . wp_json_encode($nu_decoded, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ';',
+                        'before'
+                    );
+                }
+            }
+        }
+    }
 }
 add_action('wp_enqueue_scripts', 'tools_enqueue_scripts');

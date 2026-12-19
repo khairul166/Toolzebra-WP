@@ -206,35 +206,47 @@ class ToolNest_Footer_Tool_Links_Widget extends WP_Widget
 
 class ToolNest_Popular_Tools_Widget extends WP_Widget
 {
+    private $curated_slugs = [
+        'image-compressor',
+        'background-remover',
+        'pdf-merge-split',
+        'passport-photo-maker',
+        'bijoy-to-unicode',
+        'amount-to-words',
+        'qr-code-generator',
+        'age-calculator',
+    ];
+
     public function __construct()
     {
         parent::__construct(
             'toolnest_popular_tools',
             __('Popular Tools', 'toolnest'),
-            ['description' => __('Displays the 10 most viewed published tools.', 'toolnest')]
+            ['description' => __('Displays a curated list of 8 popular tools.', 'toolnest')]
         );
     }
 
     public function widget($args, $instance)
     {
-        $tools = get_posts([
+        $raw_tools = get_posts([
             'post_type' => 'tool',
             'post_status' => 'publish',
-            'posts_per_page' => -1,
-            'orderby' => 'title',
-            'order' => 'ASC',
+            'post_name__in' => $this->curated_slugs,
+            'posts_per_page' => count($this->curated_slugs),
             'no_found_rows' => true,
         ]);
 
-        usort($tools, static function ($first, $second) {
-            $view_difference = (int) get_post_meta($second->ID, '_toolnest_view_count', true)
-                - (int) get_post_meta($first->ID, '_toolnest_view_count', true);
+        $by_slug = [];
+        foreach ($raw_tools as $tool) {
+            $by_slug[$tool->post_name] = $tool;
+        }
 
-            return 0 !== $view_difference
-                ? $view_difference
-                : strcasecmp($first->post_title, $second->post_title);
-        });
-        $tools = array_slice($tools, 0, 10);
+        $tools = [];
+        foreach ($this->curated_slugs as $slug) {
+            if (isset($by_slug[$slug])) {
+                $tools[] = $by_slug[$slug];
+            }
+        }
 
         if (empty($tools)) {
             return;
@@ -359,7 +371,7 @@ class ToolNest_Footer_About_Widget extends WP_Widget
             files and data never leave your device.
             </p>
             <span class="badge bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-3 py-2">
-            <i class="bi bi-lock-fill me-1" aria-hidden="true"></i> 100% Client-Side Privacy
+            <i class="bi bi-lock-fill me-1" aria-hidden="true"></i> Browser-Based Privacy
             </span>
         </div>
         <?php

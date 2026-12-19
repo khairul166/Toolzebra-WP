@@ -1,3 +1,15 @@
+(function () {
+const UPSCALE_SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
+function getUpscaleWorkerUrl() {
+  if (UPSCALE_SCRIPT_SRC) {
+    return new URL('./image-upscaler-worker.js', UPSCALE_SCRIPT_SRC).href;
+  }
+  if (window.toolnestToolsAssetsUrl) {
+    return new URL('image-upscaler-worker.js', window.toolnestToolsAssetsUrl).href;
+  }
+  return new URL('./image-upscaler-worker.js', window.location.href).href;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   const fileInput = document.getElementById('tn-upscale-file');
   const dropzone = document.getElementById('tn-upscale-dropzone');
@@ -80,11 +92,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function getWorker() {
     if (!worker) {
-      worker = new Worker(new URL('./image-upscaler-worker.js', import.meta.url), { type: 'module' });
+      worker = new Worker(getUpscaleWorkerUrl(), { type: 'module' });
       worker.addEventListener('message', handleWorkerMessage);
       worker.addEventListener('error', function (event) {
         setBusy(false);
-        setStatus('Image upscaling failed to start. Check your connection and try again. ' + event.message, true);
+        setStatus('Image upscaling failed to start. Check your connection and try again. ' + (event.message || ''), true);
       });
     }
     return worker;
@@ -265,3 +277,4 @@ document.addEventListener('DOMContentLoaded', function () {
     revokeUrl(resultUrl);
   });
 });
+})();
