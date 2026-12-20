@@ -1,5 +1,5 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/toolzebr/public_html/wp-content/themes/THEMEFOLDER/
+    - export DEPLOYPATH=/home/toolzebr/public_html/wp-content/themes/Toolzebra-gZMSnQo7w7VfeQQo/
     - /bin/rsync -av --delete --exclude='.git' --exclude='.cpanel.yml' --exclude='Agent Instruction' --exclude='README.md' --exclude='*.rar' ./ $DEPLOYPATH
