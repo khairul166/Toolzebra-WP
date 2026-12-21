@@ -584,10 +584,10 @@
 
       const matches = TOOLS_REGISTRY.filter(function (tool) {
         return (
-          tool.name.toLowerCase().includes(q) ||
-          tool.category.toLowerCase().includes(q) ||
-          tool.desc.toLowerCase().includes(q) ||
-          tool.keywords.toLowerCase().includes(q)
+          String(tool.name || '').toLowerCase().includes(q) ||
+          String(tool.category || '').toLowerCase().includes(q) ||
+          String(tool.desc || '').toLowerCase().includes(q) ||
+          String(tool.keywords || '').toLowerCase().includes(q)
         );
       });
 
@@ -618,7 +618,7 @@
           }
           return (
             '<a href="' +
-            tool.url +
+            escapeHtml(tool.url) +
             '" class="tn-search-results__item">' +
             '<i class="' +
             escapeHtml(iconClass) +

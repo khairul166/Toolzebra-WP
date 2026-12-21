@@ -69,27 +69,32 @@ function toolnest_enqueue_assets()
         'before'
     );
 
-    // $tool_posts = get_posts([
-    //     'post_type' => 'tool',
-    //     'post_status' => 'publish',
-    //     'posts_per_page' => -1,
-    //     'orderby' => 'title',
-    //     'order' => 'ASC',
-    // ]);
-    // $tools = [];
-    // foreach ($tool_posts as $tool_post) {
-    //     $categories = get_the_terms($tool_post->ID, 'tool_category');
-    //     $category = !is_wp_error($categories) && !empty($categories) ? $categories[0]->name : '';
-    //     $tools[] = [
-    //         'id' => get_post_meta($tool_post->ID, '_toolnest_source_id', true) ?: $tool_post->post_name,
-    //         'name' => get_the_title($tool_post),
-    //         'url' => get_permalink($tool_post),
-    //         'category' => $category,
-    //         'icon' => get_post_meta($tool_post->ID, '_toolnest_tool_icon', true),
-    //         'desc' => get_the_excerpt($tool_post),
-    //         'keywords' => get_post_meta($tool_post->ID, '_toolnest_tool_keywords', true),
-    //     ];
-    // }
-    // wp_localize_script('toolnest-main', 'toolnestTools', $tools);
+    $tool_posts = get_posts([
+        'post_type' => 'tool',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'orderby' => 'title',
+        'order' => 'ASC',
+    ]);
+    $tools = [];
+    foreach ($tool_posts as $tool_post) {
+        $categories = get_the_terms($tool_post->ID, 'tool_category');
+        $category = !is_wp_error($categories) && !empty($categories) ? $categories[0]->name : '';
+        $tags = get_the_terms($tool_post->ID, 'tool_tag');
+        $tag_names = (!is_wp_error($tags) && !empty($tags)) ? wp_list_pluck($tags, 'name') : [];
+        $meta_keywords = (string) get_post_meta($tool_post->ID, '_toolnest_tool_keywords', true);
+        $keywords = trim(implode(', ', array_filter([$meta_keywords, implode(', ', $tag_names)])));
+
+        $tools[] = [
+            'id' => (string) (get_post_meta($tool_post->ID, '_toolnest_source_id', true) ?: $tool_post->post_name),
+            'name' => html_entity_decode(get_the_title($tool_post), ENT_QUOTES, 'UTF-8'),
+            'url' => (string) get_permalink($tool_post),
+            'category' => (string) $category,
+            'icon' => (string) get_post_meta($tool_post->ID, '_toolnest_tool_icon', true),
+            'desc' => (string) wp_strip_all_tags(get_the_excerpt($tool_post)),
+            'keywords' => $keywords,
+        ];
+    }
+    wp_localize_script('toolnest-main', 'toolnestTools', $tools);
 }
 add_action('wp_enqueue_scripts', 'toolnest_enqueue_assets');
